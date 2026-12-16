@@ -1,0 +1,3183 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://amulyapalai007-design.github.io/ppl/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paikamara Cricket Premier League | Paikamara Village Cricket</title>
+<style>
+  :root {
+    --bg-canvas: #f4f7f5;
+    --bg-surface: #ffffff;
+    --bg-warm: #fbf9f4;
+    --bg-soft: #eef4f0;
+    --ink-primary: #14221b;
+    --ink-secondary: #42564c;
+    --ink-muted: #6c7e74;
+    --border-subtle: #dce6e0;
+    --border-strong: #c4d3ca;
+
+    --emerald-deep: #0f3d2e;
+    --emerald-mid: #175c45;
+    --emerald-soft: #e3f2ec;
+    --amber-accent: #c97a16;
+    --amber-soft: #fdf2e1;
+    --coral-accent: #c84b31;
+    --coral-soft: #fdebe7;
+    --slate-accent: #255978;
+    --slate-soft: #e6f0f6;
+
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-card: 0 8px 24px rgba(15, 61, 46, 0.06);
+    --shadow-float: 0 12px 28px rgba(15, 61, 46, 0.12);
+    --transition: all 0.2s ease;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Oriya", sans-serif;
+    background:
+      radial-gradient(circle at top right, rgba(201, 122, 22, 0.08), transparent 42%),
+      radial-gradient(circle at top left, rgba(23, 92, 69, 0.09), transparent 45%),
+      var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-mid) 62%, #236d54 100%);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-float);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    bottom: -45px;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(10, 32, 24, 0.35);
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .lang-btn.active {
+    background: #ffffff;
+    color: var(--emerald-deep);
+  }
+
+  .admin-trigger-btn {
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .admin-trigger-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .admin-trigger-btn.active-admin {
+    background: #f5b95b;
+    color: #1c1914;
+    border-color: #f5b95b;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.35rem, 3.4vw, 2rem);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .hero-sub {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.94rem;
+    margin-bottom: 18px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+  }
+
+  .stat-tile {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-md);
+    padding: 11px 14px;
+    backdrop-filter: blur(4px);
+  }
+
+  .stat-label {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.78);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .stat-value {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .tab-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-secondary);
+    padding: 11px 8px;
+    border-radius: var(--radius-md);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(15, 61, 46, 0.03);
+  }
+
+  .tab-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .tab-btn.active {
+    background: var(--emerald-deep);
+    color: #ffffff;
+    border-color: var(--emerald-deep);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Panels & Cards */
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 16px;
+  }
+
+  .card.warm {
+    background: var(--bg-warm);
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .card-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .card-subtitle {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Form Controls */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 14px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--ink-primary);
+    font-size: 0.94rem;
+    transition: var(--transition);
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--emerald-mid);
+    box-shadow: 0 0 0 3px rgba(23, 92, 69, 0.14);
+  }
+
+  .fee-banner {
+    margin-top: 14px;
+    background: var(--amber-soft);
+    border: 1px solid #f0cf99;
+    color: #6f4207;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-primary {
+    background: var(--emerald-mid);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: var(--emerald-deep);
+  }
+
+  .btn-secondary {
+    background: var(--bg-soft);
+    color: var(--emerald-deep);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-secondary:hover {
+    background: #dfeae3;
+  }
+
+  .btn-amber {
+    background: var(--amber-accent);
+    color: #ffffff;
+  }
+
+  .btn-amber:hover {
+    background: #a9640e;
+  }
+
+  .btn-danger {
+    background: var(--coral-soft);
+    color: var(--coral-accent);
+    border: 1px solid #f5c2b8;
+  }
+
+  .btn-danger:hover {
+    background: #fad7d0;
+  }
+
+  .btn-sm {
+    padding: 6px 11px;
+    font-size: 0.8rem;
+  }
+
+  .status-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .status-paid {
+    background: var(--emerald-soft);
+    color: var(--emerald-deep);
+    border: 1px solid #b5decb;
+  }
+
+  .status-unpaid {
+    background: var(--coral-soft);
+    color: var(--coral-accent);
+    border: 1px solid #f4c3b9;
+  }
+
+  /* Hidden Public Roster Notice */
+  .hidden-roster-box {
+    background: var(--bg-warm);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 22px 16px;
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .hidden-roster-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+    margin-bottom: 4px;
+  }
+
+  .hidden-roster-desc {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .members-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .members-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .member-card {
+    background: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .member-name {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .member-meta {
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    margin-top: 3px;
+  }
+
+  .admin-lookup-result {
+    margin-top: 10px;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+  }
+
+  /* Admin Team Configurator */
+  .team-config-panel {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+
+  .add-team-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    align-items: center;
+  }
+
+  .team-names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  /* Teams Grid */
+  .teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .team-box {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    background: #ffffff;
+  }
+
+  .team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--emerald-soft);
+    gap: 8px;
+  }
+
+  .team-title {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--emerald-deep);
+  }
+
+  .team-count {
+    background: var(--slate-soft);
+    color: var(--slate-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .team-roster {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .team-roster li {
+    background: var(--bg-soft);
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .team-add-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+    align-items: center;
+  }
+
+  .team-add-row select,
+  .team-add-row input {
+    flex: 1;
+    min-width: 130px;
+    padding: 7px 9px;
+    font-size: 0.84rem;
+  }
+
+  .playing-tag {
+    background: #dff3ea;
+    color: #0e4a37;
+    border: 1px solid #9dd6bc;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-left: 6px;
+  }
+
+  .role-tag-icon {
+    background: #fef0c7;
+    color: #7a4b00;
+    border: 1px solid #f2c96b;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-left: 6px;
+  }
+
+  .role-tag-trump {
+    background: #e6e9ff;
+    color: #26318a;
+    border: 1px solid #b5bef8;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-left: 6px;
+  }
+
+  .role-tag-owner {
+    background: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-left: 6px;
+  }
+
+  .role-tag-player {
+    background: #eef4f0;
+    color: #354940;
+    border: 1px solid #c4d3ca;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+
+  .role-tag-staff {
+    background: #f3e8ff;
+    color: #581c87;
+    border: 1px solid #d8b4fe;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-left: 6px;
+  }
+
+  .public-squad-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .all-team-players-table-wrap {
+    margin-top: 18px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 16px;
+  }
+
+  .all-players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .all-player-tile {
+    background: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 0.86rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .roster-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Schedule List */
+  .schedule-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .match-card {
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-warm);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .match-teams {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .match-datetime {
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    margin-top: 4px;
+  }
+
+  /* Live Scorecard */
+  .scoreboard-hero {
+    background: linear-gradient(135deg, #102a3a 0%, #17495e 55%, #165b48 100%);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-float);
+  }
+
+  .score-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(231, 76, 60, 0.22);
+    border: 1px solid rgba(255, 168, 156, 0.5);
+    color: #ffd6d0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff6b5b;
+  }
+
+  .players-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .onfield-box {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 0.84rem;
+  }
+
+  .onfield-label {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.75);
+    display: block;
+  }
+
+  .onfield-val {
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .score-main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    margin: 10px 0 14px;
+  }
+
+  .runs-wickets {
+    font-size: clamp(2.1rem, 6vw, 3rem);
+    font-weight: 900;
+    line-height: 1.05;
+  }
+
+  .overs-crr {
+    text-align: right;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .target-strip {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 0.86rem;
+    margin-bottom: 12px;
+  }
+
+  .balls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .ball-chip {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .ball-chip.b4 {
+    background: #229969;
+    border-color: #5ee6ad;
+  }
+
+  .ball-chip.b6 {
+    background: #d98218;
+    border-color: #ffd188;
+  }
+
+  .ball-chip.bw {
+    background: #c84b31;
+    border-color: #ff9d88;
+  }
+
+  .ball-chip.bex {
+    background: #2b6cb0;
+    border-color: #90cdf4;
+  }
+
+  .score-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .ball-log-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+
+  .ball-log-item {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 0.86rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 24, 19, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow-float);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--emerald-deep);
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 200;
+    box-shadow: var(--shadow-float);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 24px 14px;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    background: var(--bg-soft);
+    border-radius: var(--radius-md);
+  }
+
+  .admin-note {
+    background: var(--slate-soft);
+    color: var(--slate-accent);
+    border: 1px solid #bfd7e6;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 720px) {
+    .tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .overs-crr {
+      text-align: left;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-top">
+      <span class="badge-pill" id="heroBadge">Paikamara Village Cricket</span>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="langEnBtn" onclick="setLanguage('en')" fdprocessedid="yg2wf">EN</button>
+          <button type="button" class="lang-btn" id="langOrBtn" onclick="setLanguage('or')" fdprocessedid="vpzw9">ଓଡ଼ିଆ</button>
+        </div>
+        <button type="button" class="admin-trigger-btn" id="adminAuthBtn" onclick="handleAdminButton()" fdprocessedid="bn5c5">Admin Login</button>
+      </div>
+    </div>
+
+    <h1 id="heroTitle">Paikamara Cricket Premier League</h1>
+    <p class="hero-sub" id="heroSubtitle">Unlimited member registration, auction squad lists, match schedule with date &amp; time, and ball-by-ball live scorecard.</p>
+
+    <div class="hero-stats">
+      <div class="stat-tile">
+        <span class="stat-label" id="lblTotalMembers">Total Members</span>
+        <span class="stat-value" id="statTotalMembers">0</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label" id="lblPaidMembers">Paid Members</span>
+        <span class="stat-value" id="statPaidMembers">0</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label" id="lblTotalTeams">Total Teams</span>
+        <span class="stat-value" id="statTotalTeams">0</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label" id="lblCollected">Fee Collected</span>
+        <span class="stat-value" id="statCollected">₹0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs" aria-label="Main sections">
+    <button type="button" class="tab-btn active" id="tabRegisterBtn" onclick="switchTab('register')" fdprocessedid="j15wkoj">Register</button>
+    <button type="button" class="tab-btn" id="tabPlayersBtn" onclick="switchTab('players')" fdprocessedid="zm2f0e">Members &amp; Fees</button>
+    <button type="button" class="tab-btn" id="tabTeamsBtn" onclick="switchTab('teams')" fdprocessedid="qy37pm">Teams</button>
+    <button type="button" class="tab-btn" id="tabScheduleBtn" onclick="switchTab('schedule')" fdprocessedid="q3ai7wu">Schedule</button>
+    <button type="button" class="tab-btn" id="tabScorecardBtn" onclick="switchTab('scorecard')" fdprocessedid="q3iy1g">Live Scorecard</button>
+  </nav>
+
+  <!-- TAB 1: PLAYER REGISTRATION -->
+  <section class="tab-panel active" id="panel-register">
+    <div class="card warm">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="regCardTitle">Member / Player Registration</h2>
+          <p class="card-subtitle" id="regCardSub">Unlimited registrations accepted without login. Teams are allotted after auction purchase.</p>
+        </div>
+      </div>
+
+      <form id="registrationForm" onsubmit="handlePlayerRegister(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="playerName" id="lblPlayerName">Full Name *</label>
+            <input type="text" id="playerName" required="" placeholder="Enter member name" fdprocessedid="xd2il">
+          </div>
+
+          <div class="form-group">
+            <label for="playerPhone" id="lblPlayerPhone">Phone Number *</label>
+            <input type="tel" id="playerPhone" required="" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" fdprocessedid="tnpdko">
+          </div>
+
+          <div class="form-group">
+            <label for="playerRole" id="lblPlayerRole">Playing Role</label>
+            <select id="playerRole" fdprocessedid="6iovt">
+              <option value="All-Rounder">All-Rounder</option>
+              <option value="Batsman">Batsman</option>
+              <option value="Bowler">Bowler</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="playerWK" id="lblPlayerWK">Wicket Keeper Only (Yes / No)</label>
+            <select id="playerWK" fdprocessedid="neg43r">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="playerBatHand" id="lblPlayerBatHand">Batsman Hand (Lefty / Right)</label>
+            <select id="playerBatHand" fdprocessedid="u34eyc">
+              <option value="Right">Right-Handed Batsman (Right)</option>
+              <option value="Left">Left-Handed Batsman (Lefty)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="playerBowlHand" id="lblPlayerBowlHand">Bowler Hand (Lefty / Right)</label>
+            <select id="playerBowlHand" fdprocessedid="cec2xi">
+              <option value="Right">Right-Arm Bowler (Right)</option>
+              <option value="Left">Left-Arm Bowler (Lefty)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fee-banner">
+          <span id="feeNoticeText">Unlimited registrations • Fixed Entry Fee: ₹200 per member (starts as UNPAID).</span>
+          <button type="submit" class="btn btn-primary" id="submitRegBtn" fdprocessedid="tvuzlp">Submit Registration</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAB 2: MEMBERS & PAYMENT STATUS (PUBLIC ROSTER VISIBLE) -->
+  <section class="tab-panel" id="panel-players">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="playersCardTitle">Registered Members List</h2>
+          <p class="card-subtitle" id="playersCardSub">All registered members, roles, bowling/batting hands, teams, and ₹200 fee statuses are visible to everyone.</p>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" id="removeAllMembersBtn" style="display: none;" onclick="removeAllMembers()">Remove All Members</button>
+      </div>
+
+      <div id="adminPlayerNotice" class="admin-note" style="display: none;"></div>
+
+      <div class="members-toolbar">
+        <div class="form-group" style="flex: 1; min-width: 220px; max-width: 380px;">
+          <label for="memberSearchInput" id="lblMemberSearch">Search Members (Name, Role, or Team)</label>
+          <input type="search" id="memberSearchInput" oninput="renderMembersSection()" placeholder="Search by name, role, or team...">
+        </div>
+        <div class="form-group" style="min-width: 165px;">
+          <label for="memberFeeFilter" id="lblMemberFeeFilter">Fee Status</label>
+          <select id="memberFeeFilter" onchange="renderMembersSection()">
+            <option value="ALL">All</option>
+            <option value="PAID">PAID</option>
+            <option value="UNPAID">UNPAID</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="members-list" id="membersListContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TEAMS -->
+  <section class="tab-panel" id="panel-teams">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="teamsCardTitle">Tournament Teams</h2>
+          <p class="card-subtitle" id="teamsCardSub">Players appear here once allotted to a team after auction.</p>
+        </div>
+      </div>
+
+            <!-- MAIN ADMIN EXCLUSIVE SUB-ADMIN ACCESS CONTROL (ONLY VISIBLE TO admin7008) -->
+      <div class="team-config-panel" id="mainAdminAccessPanel" style="display: none; background: #fdf6ec; border-color: #e8c38e;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div style="font-weight:800; font-size:0.98rem; color:#6f4207;">Main Admin Creator &amp; Access Control (Only You: admin7008)</div>
+            <div style="font-size:0.82rem; color:var(--ink-secondary);">Only you (admin7008 / amulya008) can create, edit, revoke, or delete any Admin ID and Password.</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="revokeAllSubAdmins()">Revoke All</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteAllSubAdmins()">Delete All Admins</button>
+          </div>
+        </div>
+
+        <div class="add-team-row" style="padding-bottom: 10px; border-bottom: 1px dashed #e2be89;">
+          <input type="text" id="newSubAdminId" placeholder="Create Any Admin ID" style="max-width: 210px;">
+          <input type="text" id="newSubAdminPass" placeholder="Create Any Password" style="max-width: 190px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="addSubAdminAccount()">+ Create Admin</button>
+        </div>
+
+        <div class="all-players-grid" id="subAdminsListGrid" style="margin-top: 12px;"></div>
+      </div>
+
+      <div class="team-config-panel" id="adminTeamConfigCard" style="display: none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div style="font-weight:800; font-size:0.95rem;" id="lblTeamSetupTitle">Admin Team Manager (Add, Count &amp; Rename)</div>
+            <div style="font-size:0.82rem; color:var(--ink-secondary);" id="lblTeamSetupSub">Add a new team, set team count (2 to 20), or rename any team.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="teamCountInput" id="lblTeamCount" style="margin:0;">Total Teams:</label>
+            <input type="number" id="teamCountInput" min="2" max="20" style="width:76px;" onchange="changeTeamCount(this.value)">
+          </div>
+        </div>
+
+        <div class="add-team-row" style="padding-bottom: 10px; border-bottom: 1px dashed var(--border-strong);">
+          <label for="leagueNameInput" style="margin:0;">Tournament Name:</label>
+          <input type="text" id="leagueNameInput" placeholder="e.g. Paikamara Premier League" style="max-width: 300px;">
+          <button type="button" class="btn btn-primary btn-sm" id="saveLeagueNameBtn" onclick="updateLeagueName()">Save Tournament Name</button>
+        </div>
+
+        <div class="add-team-row">
+          <input type="text" id="newTeamNameInput" placeholder="New team name (e.g. Paikamara Strikers)" style="max-width: 280px;">
+          <button type="button" class="btn btn-primary btn-sm" id="addTeamBtn" onclick="addNewTeam()">+ Add Team</button>
+        </div>
+
+        <div class="team-names-grid" id="teamNameInputsGrid"></div>
+      </div>
+
+      <div class="public-squad-bar">
+        <div>
+          <strong id="lblPublicTeamRosterTitle">All Team Players Directory</strong>
+          <div style="font-size:0.82rem; color:var(--ink-muted);" id="lblPublicTeamRosterSub">Public view of every team's players and whether they are Icon, Trump, or Player.</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="teamRosterFilterSelect" onchange="renderTeams()" style="width:auto; min-width:165px; padding:7px 10px; font-size:0.85rem;">
+            <option value="ALL">All Teams</option>
+          </select>
+          <select id="tagFilterSelect" onchange="renderTeams()" style="width:auto; min-width:175px; padding:7px 10px; font-size:0.85rem;">
+            <option value="ALL">All (Owner / Icon / Trump / Player / Staff)</option>
+            <option value="Owner">Owner Only</option>
+            <option value="Icon">Icon Only</option>
+            <option value="Trump">Trump Only</option>
+            <option value="Player">Player Only</option>
+            <option value="Supporting Staff">Supporting Staff Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="all-team-players-table-wrap" style="margin-top:0; border-top:none; padding-top:0; margin-bottom:18px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <div>
+            <div style="font-weight:800; font-size:1rem; color:var(--ink-primary);" id="lblPublicReadOnlySlotTitle">Public Team Player List (View Only)</div>
+            <div style="font-size:0.82rem; color:var(--ink-muted);" id="lblPublicReadOnlySlotSub">Public read-only slot showing team players — cannot be modified here (even by Admin).</div>
+          </div>
+          <span class="status-badge status-paid" id="lblReadOnlyBadge">PUBLIC • READ ONLY</span>
+        </div>
+        <div class="all-players-grid" id="publicReadOnlyPlayersSlot"></div>
+      </div>
+
+      <div class="all-team-players-table-wrap">
+        <div style="font-weight:800; font-size:1rem; color:var(--ink-primary); margin-bottom:8px;" id="lblTeamManageSlotTitle">Team Management Slot (Add &amp; Remove)</div>
+        <div style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:10px;" id="lblTeamManageSlotSub">Use this slot to add or remove players and manage team designations.</div>
+        <div class="teams-grid" id="teamsContainer"></div>
+      </div>
+
+      <div class="all-team-players-table-wrap">
+        <div style="font-weight:800; font-size:0.98rem; color:var(--ink-primary);" id="lblConsolidatedSquad">Complete All-Team Player List</div>
+        <div class="all-players-grid" id="allTeamPlayersDirectory"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MATCH SCHEDULE -->
+  <section class="tab-panel" id="panel-schedule">
+    <div class="card" id="adminScheduleFormCard" style="display: none;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="addMatchCardTitle">Schedule a Match</h2>
+          <p class="card-subtitle" id="addMatchCardSub">Add match date, time, teams, and load directly into Live Scorecard.</p>
+        </div>
+      </div>
+      <form onsubmit="handleAddMatch(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="schedTeam1" id="lblSchedTeam1">Team 1</label>
+            <select id="schedTeam1"></select>
+          </div>
+          <div class="form-group">
+            <label for="schedTeam2" id="lblSchedTeam2">Team 2</label>
+            <select id="schedTeam2"></select>
+          </div>
+          <div class="form-group">
+            <label for="schedDate" id="lblSchedDate">Match Date *</label>
+            <input type="date" id="schedDate" required="">
+          </div>
+          <div class="form-group">
+            <label for="schedTime" id="lblSchedTime">Match Time *</label>
+            <input type="time" id="schedTime" required="">
+          </div>
+          <div class="form-group">
+            <label for="schedOvers" id="lblSchedOvers">Overs (1-20)</label>
+            <select id="schedOvers"><option value="1">1 Over</option><option value="2">2 Overs</option><option value="3">3 Overs</option><option value="4">4 Overs</option><option value="5">5 Overs</option><option value="6">6 Overs</option><option value="7">7 Overs</option><option value="8">8 Overs</option><option value="9">9 Overs</option><option value="10">10 Overs</option><option value="11">11 Overs</option><option value="12">12 Overs</option><option value="13">13 Overs</option><option value="14">14 Overs</option><option value="15">15 Overs</option><option value="16">16 Overs</option><option value="17">17 Overs</option><option value="18">18 Overs</option><option value="19">19 Overs</option><option value="20">20 Overs</option></select>
+          </div>
+        </div>
+        <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn btn-primary" id="saveMatchSchedBtn">Add Match to Schedule</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="schedListTitle">Match Schedule (Date &amp; Time)</h2>
+          <p class="card-subtitle" id="schedListSub">Upcoming and live fixtures.</p>
+        </div>
+      </div>
+      <div class="schedule-list" id="scheduleListContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: LIVE SCORECARD -->
+  <section class="tab-panel" id="panel-scorecard">
+    <div class="scoreboard-hero">
+      <div class="score-top-row">
+        <span class="live-chip"><span class="live-dot"></span> <span id="lblLiveBoard">LIVE SCORECARD</span></span>
+        <span id="matchTitleDisplay" style="font-weight: 700; font-size: 0.92rem;">Paikamara Match</span>
+      </div>
+
+      <div style="font-size: 0.92rem; color: rgba(255,255,255,0.88); margin-bottom: 10px;" id="inningsSummaryText">
+        1st Innings
+      </div>
+
+      <div class="players-strip">
+        <div class="onfield-box">
+          <span class="onfield-label" id="lblDispStriker">Striker Batsman</span>
+          <span class="onfield-val" id="dispStrikerName">Batsman 1</span>
+        </div>
+        <div class="onfield-box">
+          <span class="onfield-label" id="lblDispNonStriker">Non-Striker Batsman</span>
+          <span class="onfield-val" id="dispNonStrikerName">Batsman 2</span>
+        </div>
+        <div class="onfield-box">
+          <span class="onfield-label" id="lblDispBowler">Current Bowler &amp; Over</span>
+          <span class="onfield-val" id="dispBowlerOver">Bowler 1 • Over 1 (Ball 0/6)</span>
+        </div>
+      </div>
+
+      <div class="score-main">
+        <div class="runs-wickets" id="scoreRunsWickets">0/0</div>
+        <div class="overs-crr">
+          <div id="scoreOversText">Overs: 0.0 / 10</div>
+          <div id="scoreCrrText">CRR: 0.00</div>
+        </div>
+      </div>
+
+      <div class="target-strip" id="targetInfoBar" style="display: none;"></div>
+
+      <div>
+        <div style="font-size: 0.78rem; color: rgba(255,255,255,0.78); margin-bottom: 6px;" id="lblRecentBalls">Recent Deliveries</div>
+        <div class="balls-row" id="recentBallsContainer"></div>
+      </div>
+    </div>
+
+    <div class="card" id="adminScorecardCard" style="display: none;">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title" id="adminScoreTitle">Admin Score Controls</h3>
+          <p class="card-subtitle" id="adminScoreSub">Customize 1-20 overs, 2 batsmen, bowler name, record deliveries, switch innings, or reset.</p>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom: 12px;">
+        <div class="form-group">
+          <label for="cfgBattingTeam" id="lblBattingTeam">Batting Team</label>
+          <select id="cfgBattingTeam" onchange="updateMatchConfig()"></select>
+        </div>
+        <div class="form-group">
+          <label for="cfgBowlingTeam" id="lblBowlingTeam">Bowling Team</label>
+          <select id="cfgBowlingTeam" onchange="updateMatchConfig()"></select>
+        </div>
+        <div class="form-group">
+          <label for="cfgMaxOvers" id="lblMaxOvers">Total Overs (1-20)</label>
+          <select id="cfgMaxOvers" onchange="updateMatchConfig()"><option value="1">1 Over</option><option value="2">2 Overs</option><option value="3">3 Overs</option><option value="4">4 Overs</option><option value="5">5 Overs</option><option value="6">6 Overs</option><option value="7">7 Overs</option><option value="8">8 Overs</option><option value="9">9 Overs</option><option value="10">10 Overs</option><option value="11">11 Overs</option><option value="12">12 Overs</option><option value="13">13 Overs</option><option value="14">14 Overs</option><option value="15">15 Overs</option><option value="16">16 Overs</option><option value="17">17 Overs</option><option value="18">18 Overs</option><option value="19">19 Overs</option><option value="20">20 Overs</option></select>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom: 14px;">
+        <div class="form-group">
+          <label for="cfgStriker" id="lblCfgStriker">Batsman 1 (Striker)</label>
+          <input type="text" id="cfgStriker" onchange="updateMatchConfig()" placeholder="Striker name">
+        </div>
+        <div class="form-group">
+          <label for="cfgNonStriker" id="lblCfgNonStriker">Batsman 2 (Non-Striker)</label>
+          <input type="text" id="cfgNonStriker" onchange="updateMatchConfig()" placeholder="Non-striker name">
+        </div>
+        <div class="form-group">
+          <label for="cfgBowler" id="lblCfgBowler">Bowler Name</label>
+          <input type="text" id="cfgBowler" onchange="updateMatchConfig()" placeholder="Bowler name">
+        </div>
+      </div>
+
+      <div class="score-controls-grid">
+        <button type="button" class="btn btn-secondary" onclick="recordDelivery(0, true, '0', 'Dot ball (0 runs)')">0</button>
+        <button type="button" class="btn btn-secondary" onclick="recordDelivery(1, true, '1', '1 run taken')">+1</button>
+        <button type="button" class="btn btn-secondary" onclick="recordDelivery(2, true, '2', '2 runs taken')">+2</button>
+        <button type="button" class="btn btn-secondary" onclick="recordDelivery(3, true, '3', '3 runs taken')">+3</button>
+        <button type="button" class="btn btn-primary" onclick="recordDelivery(4, true, '4', 'Boundary! 4 runs')">+4</button>
+        <button type="button" class="btn btn-amber" onclick="recordDelivery(6, true, '6', 'Maximum! 6 runs')">+6</button>
+        <button type="button" class="btn btn-danger" onclick="recordWicket()">Wicket</button>
+        <button type="button" class="btn btn-secondary" onclick="recordExtra('Wd', 'Wide ball (+1 run)')">Wide</button>
+        <button type="button" class="btn btn-secondary" onclick="recordExtra('Nb', 'No-ball (+1 run)')">No-Ball</button>
+      </div>
+
+      <div class="form-grid" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-strong);">
+        <div class="form-group">
+          <label for="manualRunsInput">Fix Runs (Admin)</label>
+          <input type="number" id="manualRunsInput" min="0">
+        </div>
+        <div class="form-group">
+          <label for="manualWicketsInput">Fix Wickets (Admin)</label>
+          <input type="number" id="manualWicketsInput" min="0" max="10">
+        </div>
+        <div class="form-group">
+          <label for="manualBallsInput">Fix Legal Balls (0 = 0.0, 1 = 0.1)</label>
+          <input type="number" id="manualBallsInput" min="0">
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+        <button type="button" class="btn btn-primary btn-sm" id="applyManualFixBtn" onclick="applyManualScoreFix()">Apply Score / Ball Fix</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="undoBtn" onclick="undoLastAction()">Undo Last</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="switchInnBtn" onclick="switchInnings()">Switch Innings</button>
+        <button type="button" class="btn btn-danger btn-sm" id="resetMatchBtn" onclick="resetMatch()">Reset Match</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title" id="indivPerfTitle">Indivisible Performances (Batter &amp; Bowler)</h3>
+          <p class="card-subtitle" id="indivPerfSub">Highlights indivisible match performances for both batters and bowlers.</p>
+        </div>
+      </div>
+
+      <div id="adminIndivPerfBox" class="team-config-panel" style="display: none; background: #fbf9f4; margin-bottom: 12px;">
+        <div style="font-weight:800; font-size:0.92rem; margin-bottom:8px;">Add Indivisible Performance (Admin Only)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="indivRoleSelect">Role (Batter / Bowler)</label>
+            <select id="indivRoleSelect">
+              <option value="Batter">Batter</option>
+              <option value="Bowler">Bowler</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="indivPlayerName">Player Name *</label>
+            <input type="text" id="indivPlayerName" placeholder="e.g. Player name">
+          </div>
+          <div class="form-group">
+            <label for="indivHeadline">Indivisible Performance *</label>
+            <input type="text" id="indivHeadline" placeholder="e.g. Unbeaten 64*(28) under pressure / 4-12 in 3 overs">
+          </div>
+          <div class="form-group">
+            <label for="indivNotes">Match Moment / Impact Note</label>
+            <input type="text" id="indivNotes" placeholder="Optional key moment or spell detail">
+          </div>
+        </div>
+        <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="addIndivisiblePerformance()">+ Add Indivisible Performance</button>
+        </div>
+      </div>
+
+      <div class="all-players-grid" id="indivisiblePerfList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title" id="ballLogTitle">Ball-by-Ball Commentary Log</h3>
+          <p class="card-subtitle" id="ballLogSub">Shows current bowling over, ball number, bowler, batsman, and what happened on every ball.</p>
+        </div>
+      </div>
+      <ul class="ball-log-list" id="ballByBallLogList"></ul>
+    </div>
+
+    <div class="card warm" id="publicScorecardNote">
+      <p class="card-subtitle" id="publicScoreDesc">Live match board is visible to everyone. Sign in as Admin to control overs (1-20), batsmen, bowler, deliveries, and innings.</p>
+    </div>
+  </section>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal-backdrop" id="adminModal" aria-hidden="true">
+  <div class="modal-card">
+    <h3 class="card-title" style="margin-bottom: 6px;" id="modalTitle">Admin Sign In</h3>
+    <p class="card-subtitle" style="margin-bottom: 14px;" id="modalDesc">Enter admin credentials to manage members, teams, schedule, and live scorecard.</p>
+    <form onsubmit="handleAdminLogin(event)">
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label for="adminUserInput" id="lblAdminId">Admin ID</label>
+        <input type="text" id="adminUserInput" required="" autocomplete="username">
+      </div>
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label for="adminPassInput" id="lblAdminPass">Password</label>
+        <input type="password" id="adminPassInput" required="" autocomplete="current-password">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn btn-secondary" onclick="closeAdminModal()" id="cancelModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="confirmLoginBtn">Sign In</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+  const STORAGE_KEYS = {
+    players: "pcpl_players_v5",
+    teams: "pcpl_teams_v5",
+    schedule: "pcpl_schedule_v5",
+    match: "pcpl_match_v5",
+    lang: "pcpl_lang_v5",
+    leagueName: "pcpl_league_name_v5",
+    subAdmins: "pcpl_sub_admins_v2"
+  };
+
+  const MAIN_ADMIN = { id: "admin7008", pass: "amulya008" };
+  const MAX_SUB_ADMINS = 20;
+
+  function defaultSubAdmins() {
+    return [];
+  }
+
+  function loadSubAdmins() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.subAdmins);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      return defaultSubAdmins();
+    } catch {
+      return defaultSubAdmins();
+    }
+  }
+
+  function saveSubAdmins() {
+    localStorage.setItem(STORAGE_KEYS.subAdmins, JSON.stringify(state.subAdmins));
+  }
+
+  const I18N = {
+    en: {
+      badge: "Paikamara Village Cricket",
+      heroTitle: "Paikamara Cricket Premier League",
+      heroSubtitle: "Unlimited member registration, auction squad lists, match schedule with date & time, and ball-by-ball live scorecard.",
+      totalMembers: "Total Members",
+      paidMembers: "Paid Members",
+      totalTeams: "Total Teams",
+      collected: "Fee Collected",
+      tabRegister: "Register",
+      tabPlayers: "Members & Fees",
+      tabTeams: "Teams",
+      tabSchedule: "Schedule",
+      tabScorecard: "Live Scorecard",
+      regCardTitle: "Member / Player Registration",
+      regCardSub: "Unlimited registrations accepted without login. Teams are allotted after auction purchase.",
+      lblPlayerName: "Full Name *",
+      lblPlayerPhone: "Phone Number *",
+      lblPlayerRole: "Playing Role",
+      lblPlayerWK: "Wicket Keeper Only (Yes / No)",
+      lblPlayerBatHand: "Batsman Hand (Lefty / Right)",
+      lblPlayerBowlHand: "Bowler Hand (Lefty / Right)",
+      feeNoticeText: "Unlimited registrations • Fixed Entry Fee: ₹200 per member (starts as UNPAID).",
+      submitRegBtn: "Submit Registration",
+      playersCardTitle: "Registered Members List",
+      playersCardSub: "All registered members, roles, bowling/batting hands, teams, and ₹200 fee statuses are visible to everyone.",
+      removeAllMembers: "Remove All Members",
+      hiddenRosterTitle: "Full Member List Is Hidden (Unlimited Registrations Active)",
+      hiddenRosterDesc: "Check the live Total Members, Paid Members, and Fee Collected counters at the top. Admin can search a specific member by name or 10-digit phone.",
+      lblAdminLookup: "Admin Member Lookup (Name or 10-digit Phone)",
+      teamsCardTitle: "Tournament Teams",
+      teamsCardSub: "Players appear here once allotted to a team after auction.",
+      lblTeamSetupTitle: "Admin Team Manager (Add, Count & Rename)",
+      lblTeamSetupSub: "Add a new team, set team count (2 to 20), or rename any team.",
+      lblTeamCount: "Total Teams:",
+      addTeamBtn: "+ Add Team",
+      addMatchCardTitle: "Schedule a Match",
+      addMatchCardSub: "Add match date, time, teams, and load directly into Live Scorecard.",
+      lblSchedTeam1: "Team 1",
+      lblSchedTeam2: "Team 2",
+      lblSchedDate: "Match Date *",
+      lblSchedTime: "Match Time *",
+      lblSchedOvers: "Overs (1-20)",
+      saveMatchSchedBtn: "Add Match to Schedule",
+      schedListTitle: "Match Schedule (Date & Time)",
+      schedListSub: "Upcoming and live fixtures.",
+      loadToScorecard: "Load Live Score",
+      removeMatch: "Remove",
+      noMatches: "No matches scheduled yet.",
+      liveBoard: "LIVE SCORECARD",
+      lblDispStriker: "Striker Batsman",
+      lblDispNonStriker: "Non-Striker Batsman",
+      lblDispBowler: "Current Bowler & Over",
+      recentBalls: "Recent Deliveries",
+      adminScoreTitle: "Admin Score Controls",
+      adminScoreSub: "Customize 1-20 overs, 2 batsmen, bowler name, record deliveries, switch innings, or reset.",
+      battingTeam: "Batting Team",
+      bowlingTeam: "Bowling Team",
+      maxOvers: "Total Overs (1-20)",
+      lblCfgStriker: "Batsman 1 (Striker)",
+      lblCfgNonStriker: "Batsman 2 (Non-Striker)",
+      lblCfgBowler: "Bowler Name",
+      undoBtn: "Undo Last",
+      switchInnBtn: "Switch Innings",
+      resetMatchBtn: "Reset Match",
+      ballLogTitle: "Ball-by-Ball Commentary Log",
+      ballLogSub: "Shows current bowling over, ball number, bowler, batsman, and what happened on every ball.",
+      noBallsYet: "No deliveries recorded yet.",
+      publicScoreDesc: "Live match board is visible to everyone. Sign in as Admin to control overs (1-20), batsmen, bowler, deliveries, and innings.",
+      adminLogin: "Admin Login",
+      adminLogout: "Admin Logout",
+      modalTitle: "Admin Sign In",
+      modalDesc: "Enter admin credentials to manage members, teams, schedule, and live scorecard.",
+      lblAdminId: "Admin ID",
+      lblAdminPass: "Password",
+      cancelModalBtn: "Cancel",
+      confirmLoginBtn: "Sign In",
+      paid: "PAID",
+      unpaid: "UNPAID",
+      markPaid: "Mark Paid",
+      markUnpaid: "Mark Unpaid",
+      removePlayer: "Remove",
+      unallotted: "Auction Pending",
+      allotPlaceholder: "-- Allot After Auction --",
+      emptyTeam: "No players allotted to this team yet.",
+      adminActiveNotice: "Admin mode active: Search members by name/phone, remove members, add/rename teams, or update live match & ball log.",
+      regSuccess: "Registration submitted with UNPAID status (₹200). Team will be allotted after auction.",
+      invalidLogin: "Invalid Admin ID or Password.",
+      loginSuccess: "Signed in as Admin.",
+      logoutSuccess: "Signed out of Admin mode.",
+      inningsSwitched: "Switched innings and set target.",
+      matchReset: "Match scorecard reset.",
+      nothingUndo: "Nothing to undo.",
+      batPrefix: "Bat",
+      bowlPrefix: "Bowl",
+      wkYes: "WK: Yes",
+      teamAdded: "New team added.",
+      allMembersRemoved: "All members removed.",
+      matchAdded: "Match added to schedule."
+    },
+    or: {
+      badge: "ପାଇକମାରା ଗ୍ରାମ୍ୟ କ୍ରିକେଟ୍",
+      heroTitle: "ପାଇକମାରା କ୍ରିକେଟ୍ ପ୍ରିମିୟର ଲିଗ୍",
+      heroSubtitle: "ଅସୀମିତ ସଦସ୍ୟ ରେଜିଷ୍ଟ୍ରେସନ୍, ନିଲାମ ଦଳ ତାଲିକା, ତାରିଖ ଓ ସମୟ ସହ ମ୍ୟାଚ୍ ସିଡ୍ୟୁଲ୍ ଏବଂ ବଲ୍-ବାଏ-ବଲ୍ ଲାଇଭ୍ ସ୍କୋରକାର୍ଡ।",
+      totalMembers: "ମୋଟ ସଦସ୍ୟ",
+      paidMembers: "Paid ସଦସ୍ୟ",
+      totalTeams: "ମୋଟ ଦଳ",
+      collected: "ସଂଗୃହିତ ଫି'",
+      tabRegister: "ରେଜିଷ୍ଟ୍ରେସନ୍",
+      tabPlayers: "ସଦସ୍ୟ ଓ ଫି'",
+      tabTeams: "ଦଳ ସମୂହ",
+      tabSchedule: "ମ୍ୟାଚ୍ ସିଡ୍ୟୁଲ୍",
+      tabScorecard: "ଲାଇଭ୍ ସ୍କୋରକାର୍ଡ",
+      regCardTitle: "ସଦସ୍ୟ / ଖେଳାଳି ରେଜିଷ୍ଟ୍ରେସନ୍",
+      regCardSub: "ବିନା ଲଗଇନରେ ଅସୀମିତ ରେଜିଷ୍ଟ୍ରେସନ୍ କରନ୍ତୁ। ନିଲାମ ପରେ ଦଳ ବଣ୍ଟନ ହେବ।",
+      lblPlayerName: "ପୂରା ନାମ *",
+      lblPlayerPhone: "ଫୋନ୍ ନମ୍ବର *",
+      lblPlayerRole: "ଖେଳ ଭୂମିକା",
+      lblPlayerWK: "ୱିକେଟ୍ କିପର୍ (Yes / No)",
+      lblPlayerBatHand: "ବ୍ୟାଟ୍ସମ୍ୟାନ୍ ହାତ (Lefty / Right)",
+      lblPlayerBowlHand: "ବୋଲର ହାତ (Lefty / Right)",
+      feeNoticeText: "ଅସୀମିତ ରେଜିଷ୍ଟ୍ରେସନ୍ • ନିର୍ଦ୍ଧାରିତ ପ୍ରବେଶ ଫି': ପ୍ରତି ସଦସ୍ୟ ₹200 (UNPAID)।",
+      submitRegBtn: "ରେଜିଷ୍ଟ୍ରେସନ୍ ପଠାନ୍ତୁ",
+      playersCardTitle: "ରେଜିଷ୍ଟ୍ରେଡ୍ ସଦସ୍ୟ ତାଲିକା",
+      playersCardSub: "ସମସ୍ତ ରେଜିଷ୍ଟ୍ରେଡ୍ ସଦସ୍ୟ, ଭୂମିକା, ଦଳ ଏବଂ ₹200 ଫି' ସ୍ଥିତି ସମସ୍ତେ ଦେଖିପାରିବେ।",
+      removeAllMembers: "ସମସ୍ତ ସଦସ୍ୟ ହଟାନ୍ତୁ",
+      hiddenRosterTitle: "ସମ୍ପୂର୍ଣ୍ଣ ସଦସ୍ୟ ତାଲିକା ଲୁଚାଯାଇଛି (ଅସୀମିତ ରେଜିଷ୍ଟ୍ରେସନ୍ ଚାଲୁ)",
+      hiddenRosterDesc: "ଉପରେ Total Members, Paid Members ଏବଂ Fee Collected ଦେଖନ୍ତୁ। Admin ନାମ ବା ଫୋନ୍ ନମ୍ବର ଦେଇ ସଦସ୍ୟ ଖୋଜିପାରିବେ।",
+      lblAdminLookup: "Admin ସଦସ୍ୟ ଖୋଜନ୍ତୁ (ନାମ ବା ୧୦-ଅଙ୍କ ଫୋନ୍)",
+      teamsCardTitle: "ଟୁର୍ଣ୍ଣାମେଣ୍ଟ ଦଳ ସମୂହ",
+      teamsCardSub: "ନିଲାମ ପରେ ଦଳ ବଣ୍ଟନ ହେଲେ ଖେଳାଳିଙ୍କ ନାମ ଏଠାରେ ଦେଖାଯିବ।",
+      lblTeamSetupTitle: "ଆଡମିନ୍ ଦଳ ପରିଚାଳନା (ନୂଆ ଦଳ, ସଂଖ୍ୟା ଓ ନାମ)",
+      lblTeamSetupSub: "ନୂଆ ଦଳ ଯୋଡ଼ନ୍ତୁ, ଦଳ ସଂଖ୍ୟା (2 ରୁ 20) ବଦଳାନ୍ତୁ କିମ୍ବା ଦଳ ନାମ ବଦଳାନ୍ତୁ।",
+      lblTeamCount: "ମୋଟ ଦଳ:",
+      addTeamBtn: "+ ନୂଆ ଦଳ ଯୋଡ଼ନ୍ତୁ",
+      addMatchCardTitle: "ନୂଆ ମ୍ୟାଚ୍ ସିଡ୍ୟୁଲ୍ କରନ୍ତୁ",
+      addMatchCardSub: "ମ୍ୟାଚ୍ ତାରିଖ, ସମୟ ଓ ଦଳ ଚୟନ କରି ସିଧା Live Scorecard ରେ ଲୋଡ୍ କରନ୍ତୁ।",
+      lblSchedTeam1: "ପ୍ରଥମ ଦଳ",
+      lblSchedTeam2: "ଦ୍ୱିତୀୟ ଦଳ",
+      lblSchedDate: "ମ୍ୟାଚ୍ ତାରିଖ *",
+      lblSchedTime: "ମ୍ୟାଚ୍ ସମୟ *",
+      lblSchedOvers: "ଓଭର (1-20)",
+      saveMatchSchedBtn: "ସିଡ୍ୟୁଲ୍‌ରେ ମ୍ୟାଚ୍ ଯୋଡ଼ନ୍ତୁ",
+      schedListTitle: "ମ୍ୟାଚ୍ ସିଡ୍ୟୁଲ୍ (ତାରିଖ ଓ ସମୟ)",
+      schedListSub: "ଆଗାମୀ ଏବଂ ଚାଲୁଥିବା ମ୍ୟାଚ୍ ତାଲିକା।",
+      loadToScorecard: "Live Score ଖୋଲନ୍ତୁ",
+      removeMatch: "ହଟାନ୍ତୁ",
+      noMatches: "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ମ୍ୟାଚ୍ ସିଡ୍ୟୁଲ୍ ହୋଇନାହିଁ।",
+      liveBoard: "ଲାଇଭ୍ ସ୍କୋରକାର୍ଡ",
+      lblDispStriker: "ଷ୍ଟ୍ରାଇକର୍ ବ୍ୟାଟ୍ସମ୍ୟାନ୍",
+      lblDispNonStriker: "ନନ୍-ଷ୍ଟ୍ରାଇକର୍ ବ୍ୟାଟ୍ସମ୍ୟାନ୍",
+      lblDispBowler: "ଚାଲୁଥିବା ବୋଲର ଓ ଓଭର",
+      recentBalls: "ସାମ୍ପ୍ରତିକ ବଲ୍ ସମୂହ",
+      adminScoreTitle: "ଆଡମିନ୍ ସ୍କୋର ନିୟନ୍ତ୍ରଣ",
+      adminScoreSub: "1-20 ଓଭର, ୨ ବ୍ୟାଟ୍ସମ୍ୟାନ୍, ବୋଲର ନାମ, ବଲ୍/ରନ୍, ଇନିଂସ୍ ବଦଳ କିମ୍ବା ରିସେଟ୍ କରନ୍ତୁ।",
+      battingTeam: "ବ୍ୟାଟିଂ ଦଳ",
+      bowlingTeam: "ବୋଲିଂ ଦଳ",
+      maxOvers: "ମୋଟ ଓଭର (1-20)",
+      lblCfgStriker: "ବ୍ୟାଟ୍ସମ୍ୟାନ୍ ୧ (Striker)",
+      lblCfgNonStriker: "ବ୍ୟାଟ୍ସମ୍ୟାନ୍ ୨ (Non-Striker)",
+      lblCfgBowler: "ବୋଲର ନାମ",
+      undoBtn: "ପୂର୍ବ ଅବସ୍ଥା (Undo)",
+      switchInnBtn: "ଇନିଂସ୍ ବଦଳାନ୍ତୁ",
+      resetMatchBtn: "ମ୍ୟାଚ୍ ରିସେଟ୍",
+      ballLogTitle: "ବଲ୍-ବାଏ-ବଲ୍ ବିବରଣୀ (Ball-by-Ball Log)",
+      ballLogSub: "ଚାଲୁଥିବା ଓଭର, ବଲ୍ ନମ୍ବର, ବୋଲର, ବ୍ୟାଟ୍ସମ୍ୟାନ୍ ଏବଂ ପ୍ରତ୍ୟେକ ବଲ୍‌ରେ କ’ଣ ହେଲା ତାହା ଦେଖାଏ।",
+      noBallsYet: "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବଲ୍ ରେକର୍ଡ ହୋଇନାହିଁ।",
+      publicScoreDesc: "ଲାଇଭ୍ ସ୍କୋରବୋର୍ଡ ସମସ୍ତେ ଦେଖିପାରିବେ। 1-20 ଓଭର, ବ୍ୟାଟ୍ସମ୍ୟାନ୍, ବୋଲର ଏବଂ ବଲ୍ ସ୍କୋର ପାଇଁ Admin ଲଗଇନ୍ କରନ୍ତୁ।",
+      adminLogin: "Admin Login",
+      adminLogout: "Admin Logout",
+      modalTitle: "Admin Sign In",
+      modalDesc: "ସଦସ୍ୟ, ଦଳ, ସିଡ୍ୟୁଲ୍ ଏବଂ ଲାଇଭ୍ ସ୍କୋର ପରିଚାଳନା ପାଇଁ Admin ID ଓ Password ଦିଅନ୍ତୁ।",
+      lblAdminId: "Admin ID",
+      lblAdminPass: "Password",
+      cancelModalBtn: "ବାତିଲ୍",
+      confirmLoginBtn: "Sign In",
+      paid: "PAID",
+      unpaid: "UNPAID",
+      markPaid: "Mark Paid",
+      markUnpaid: "Mark Unpaid",
+      removePlayer: "ହଟାନ୍ତୁ",
+      unallotted: "ନିଲାମ ବାକି",
+      allotPlaceholder: "-- ନିଲାମ ପରେ ଦଳ ଦିଅନ୍ତୁ --",
+      emptyTeam: "ଏହି ଦଳରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଖେଳାଳି ନାହାନ୍ତି।",
+      adminActiveNotice: "Admin ମୋଡ୍ ସକ୍ରିୟ: ନାମ/ଫୋନ୍ ଦେଇ ସଦସ୍ୟ ଖୋଜନ୍ତୁ, ହଟାନ୍ତୁ, ନୂଆ ଦଳ ଯୋଡ଼ନ୍ତୁ ଏବଂ ବଲ୍-ବାଏ-ବଲ୍ ସ୍କୋର ପରିଚାଳନା କରନ୍ତୁ।",
+      regSuccess: "ରେଜିଷ୍ଟ୍ରେସନ୍ ସଫଳ (₹200 UNPAID)। ନିଲାମ ପରେ ଦଳ ବଣ୍ଟନ ହେବ।",
+      invalidLogin: "ଭୁଲ୍ Admin ID କିମ୍ବା Password।",
+      loginSuccess: "Admin ଭାବେ ଲଗଇନ୍ ସଫଳ।",
+      logoutSuccess: "Admin ମୋଡ୍ ବନ୍ଦ ହେଲା।",
+      inningsSwitched: "ଇନିଂସ୍ ବଦଳାଗଲା ଏବଂ Target ସ୍ଥିର ହେଲା।",
+      matchReset: "ମ୍ୟାଚ୍ ସ୍କୋରକାର୍ଡ ରିସେଟ୍ ହୋଇଗଲା।",
+      nothingUndo: "Undo କରିବା ପାଇଁ କିଛି ନାହିଁ।",
+      batPrefix: "Bat",
+      bowlPrefix: "Bowl",
+      wkYes: "WK: Yes",
+      teamAdded: "ନୂଆ ଦଳ ଯୋଡ଼ାଗଲା।",
+      allMembersRemoved: "ସମସ୍ତ ସଦସ୍ୟ ହଟାଇ ଦିଆଗଲା।",
+      matchAdded: "ମ୍ୟାଚ୍ ସିଡ୍ୟୁଲ୍‌ରେ ଯୋଡ଼ାଗଲା।"
+    }
+  };
+
+  function defaultTeams() {
+    return [
+      { id: "t1", name: "Team 1" },
+      { id: "t2", name: "Team 2" },
+      { id: "t3", name: "Team 3" },
+      { id: "t4", name: "Team 4" }
+    ];
+  }
+
+  function loadTeams() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.teams);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (Array.isArray(parsed) && parsed.length >= 2) return parsed;
+      return defaultTeams();
+    } catch {
+      return defaultTeams();
+    }
+  }
+
+  function saveTeams() {
+    localStorage.setItem(STORAGE_KEYS.teams, JSON.stringify(state.teams));
+  }
+
+  function loadPlayers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.players);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function savePlayers() {
+    localStorage.setItem(STORAGE_KEYS.players, JSON.stringify(state.players));
+  }
+
+  function loadSchedule() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.schedule);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveSchedule() {
+    localStorage.setItem(STORAGE_KEYS.schedule, JSON.stringify(state.schedule));
+  }
+
+  function defaultMatchState() {
+    return {
+      battingTeamId: "",
+      bowlingTeamId: "",
+      maxOvers: 10,
+      striker: "Batsman 1",
+      nonStriker: "Batsman 2",
+      bowler: "Bowler 1",
+      innings: 1,
+      runs: 0,
+      wickets: 0,
+      legalBalls: 0,
+      target: null,
+      balls: [],
+      indivisiblePerformances: []
+    };
+  }
+
+  function loadMatch() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.match);
+      return raw ? { ...defaultMatchState(), ...JSON.parse(raw) } : defaultMatchState();
+    } catch {
+      return defaultMatchState();
+    }
+  }
+
+  function saveMatch() {
+    localStorage.setItem(STORAGE_KEYS.match, JSON.stringify(state.match));
+  }
+
+  function loadLeagueName() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.leagueName);
+      return saved && saved.trim() ? saved.trim() : "";
+    } catch {
+      return "";
+    }
+  }
+
+  let state = {
+    lang: localStorage.getItem(STORAGE_KEYS.lang) || "en",
+    leagueName: loadLeagueName(),
+    isAdmin: false,
+    isMainAdmin: false,
+    activeAdminId: "",
+    subAdmins: loadSubAdmins(),
+    teams: loadTeams(),
+    players: loadPlayers(),
+    schedule: loadSchedule(),
+    match: loadMatch(),
+    history: []
+  };
+
+  function populateOverSelects() {
+    const opts = Array.from({ length: 20 }, (_, i) => i + 1)
+      .map(n => `<option value="${n}">${n} ${n === 1 ? "Over" : "Overs"}</option>`)
+      .join("");
+    document.getElementById("cfgMaxOvers").innerHTML = opts;
+    document.getElementById("schedOvers").innerHTML = opts;
+    document.getElementById("schedOvers").value = "10";
+  }
+
+  function ensureValidMatchTeams() {
+    if (!state.teams.length) return;
+    const ids = state.teams.map(tm => tm.id);
+    if (!ids.includes(state.match.battingTeamId)) {
+      state.match.battingTeamId = state.teams[0].id;
+    }
+    if (!ids.includes(state.match.bowlingTeamId) || state.match.bowlingTeamId === state.match.battingTeamId) {
+      state.match.bowlingTeamId = state.teams[1] ? state.teams[1].id : state.teams[0].id;
+    }
+    state.match.maxOvers = Math.max(1, Math.min(20, Number(state.match.maxOvers) || 10));
+    state.players = state.players.map(p =>
+      p.teamId && !ids.includes(p.teamId) ? { ...p, teamId: "" } : p
+    );
+    savePlayers();
+    saveMatch();
+  }
+
+  function getTeamName(teamId) {
+    if (!teamId) return t("unallotted");
+    const found = state.teams.find(tm => tm.id === teamId);
+    return found ? found.name : t("unallotted");
+  }
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+  }
+
+  function showToast(msg) {
+    const box = document.getElementById("toastBox");
+    box.textContent = msg;
+    box.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+  }
+
+  function setLanguage(lang) {
+    state.lang = lang;
+    localStorage.setItem(STORAGE_KEYS.lang, lang);
+    document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
+    document.getElementById("langOrBtn").classList.toggle("active", lang === "or");
+    applyTranslations();
+    renderAll();
+  }
+
+  function applyTranslations() {
+    const activeTitle = state.leagueName || t("heroTitle");
+    document.title = `${activeTitle} | ${t("badge")}`;
+    document.getElementById("heroBadge").textContent = t("badge");
+    document.getElementById("heroTitle").textContent = activeTitle;
+    document.getElementById("heroSubtitle").textContent = t("heroSubtitle");
+    document.getElementById("lblTotalMembers").textContent = t("totalMembers");
+    document.getElementById("lblPaidMembers").textContent = t("paidMembers");
+    document.getElementById("lblTotalTeams").textContent = t("totalTeams");
+    document.getElementById("lblCollected").textContent = t("collected");
+
+    document.getElementById("tabRegisterBtn").textContent = t("tabRegister");
+    document.getElementById("tabPlayersBtn").textContent = t("tabPlayers");
+    document.getElementById("tabTeamsBtn").textContent = t("tabTeams");
+    document.getElementById("tabScheduleBtn").textContent = t("tabSchedule");
+    document.getElementById("tabScorecardBtn").textContent = t("tabScorecard");
+
+    document.getElementById("regCardTitle").textContent = t("regCardTitle");
+    document.getElementById("regCardSub").textContent = t("regCardSub");
+    document.getElementById("lblPlayerName").textContent = t("lblPlayerName");
+    document.getElementById("lblPlayerPhone").textContent = t("lblPlayerPhone");
+    document.getElementById("lblPlayerRole").textContent = t("lblPlayerRole");
+    document.getElementById("lblPlayerWK").textContent = t("lblPlayerWK");
+    document.getElementById("lblPlayerBatHand").textContent = t("lblPlayerBatHand");
+    document.getElementById("lblPlayerBowlHand").textContent = t("lblPlayerBowlHand");
+    document.getElementById("feeNoticeText").textContent = t("feeNoticeText");
+    document.getElementById("submitRegBtn").textContent = t("submitRegBtn");
+
+    document.getElementById("playersCardTitle").textContent = t("playersCardTitle");
+    document.getElementById("playersCardSub").textContent = t("playersCardSub");
+    document.getElementById("removeAllMembersBtn").textContent = t("removeAllMembers");
+    document.getElementById("hiddenRosterTitle").textContent = t("hiddenRosterTitle");
+    document.getElementById("hiddenRosterDesc").textContent = t("hiddenRosterDesc");
+    document.getElementById("lblAdminLookup").textContent = t("lblAdminLookup");
+
+    document.getElementById("teamsCardTitle").textContent = t("teamsCardTitle");
+    document.getElementById("teamsCardSub").textContent = t("teamsCardSub");
+    document.getElementById("lblTeamSetupTitle").textContent = t("lblTeamSetupTitle");
+    document.getElementById("lblTeamSetupSub").textContent = t("lblTeamSetupSub");
+    document.getElementById("lblTeamCount").textContent = t("lblTeamCount");
+    document.getElementById("addTeamBtn").textContent = t("addTeamBtn");
+
+    document.getElementById("addMatchCardTitle").textContent = t("addMatchCardTitle");
+    document.getElementById("addMatchCardSub").textContent = t("addMatchCardSub");
+    document.getElementById("lblSchedTeam1").textContent = t("lblSchedTeam1");
+    document.getElementById("lblSchedTeam2").textContent = t("lblSchedTeam2");
+    document.getElementById("lblSchedDate").textContent = t("lblSchedDate");
+    document.getElementById("lblSchedTime").textContent = t("lblSchedTime");
+    document.getElementById("lblSchedOvers").textContent = t("lblSchedOvers");
+    document.getElementById("saveMatchSchedBtn").textContent = t("saveMatchSchedBtn");
+    document.getElementById("schedListTitle").textContent = t("schedListTitle");
+    document.getElementById("schedListSub").textContent = t("schedListSub");
+
+    document.getElementById("lblLiveBoard").textContent = t("liveBoard");
+    document.getElementById("lblDispStriker").textContent = t("lblDispStriker");
+    document.getElementById("lblDispNonStriker").textContent = t("lblDispNonStriker");
+    document.getElementById("lblDispBowler").textContent = t("lblDispBowler");
+    document.getElementById("lblRecentBalls").textContent = t("recentBalls");
+    document.getElementById("adminScoreTitle").textContent = t("adminScoreTitle");
+    document.getElementById("adminScoreSub").textContent = t("adminScoreSub");
+    document.getElementById("lblBattingTeam").textContent = t("battingTeam");
+    document.getElementById("lblBowlingTeam").textContent = t("bowlingTeam");
+    document.getElementById("lblMaxOvers").textContent = t("maxOvers");
+    document.getElementById("lblCfgStriker").textContent = t("lblCfgStriker");
+    document.getElementById("lblCfgNonStriker").textContent = t("lblCfgNonStriker");
+    document.getElementById("lblCfgBowler").textContent = t("lblCfgBowler");
+    document.getElementById("undoBtn").textContent = t("undoBtn");
+    document.getElementById("switchInnBtn").textContent = t("switchInnBtn");
+    document.getElementById("resetMatchBtn").textContent = t("resetMatchBtn");
+    document.getElementById("ballLogTitle").textContent = t("ballLogTitle");
+    document.getElementById("ballLogSub").textContent = t("ballLogSub");
+    document.getElementById("publicScoreDesc").textContent = t("publicScoreDesc");
+
+    document.getElementById("adminAuthBtn").textContent = state.isAdmin ? (state.isMainAdmin ? "Main Admin Logout" : t("adminLogout")) : t("adminLogin");
+    document.getElementById("adminAuthBtn").classList.toggle("active-admin", state.isAdmin);
+    document.getElementById("modalTitle").textContent = t("modalTitle");
+    document.getElementById("modalDesc").textContent = t("modalDesc");
+    document.getElementById("lblAdminId").textContent = t("lblAdminId");
+    document.getElementById("lblAdminPass").textContent = t("lblAdminPass");
+    document.getElementById("cancelModalBtn").textContent = t("cancelModalBtn");
+    document.getElementById("confirmLoginBtn").textContent = t("confirmLoginBtn");
+    document.getElementById("adminPlayerNotice").textContent = t("adminActiveNotice");
+  }
+
+  function switchTab(tabName) {
+    const map = {
+      register: "panel-register",
+      players: "panel-players",
+      teams: "panel-teams",
+      schedule: "panel-schedule",
+      scorecard: "panel-scorecard"
+    };
+    const btnMap = {
+      register: "tabRegisterBtn",
+      players: "tabPlayersBtn",
+      teams: "tabTeamsBtn",
+      schedule: "tabScheduleBtn",
+      scorecard: "tabScorecardBtn"
+    };
+
+    Object.values(map).forEach(id => document.getElementById(id).classList.remove("active"));
+    Object.values(btnMap).forEach(id => document.getElementById(id).classList.remove("active"));
+
+    document.getElementById(map[tabName]).classList.add("active");
+    document.getElementById(btnMap[tabName]).classList.add("active");
+  }
+
+  function handleAdminButton() {
+    if (state.isAdmin) {
+      state.isAdmin = false;
+      state.isMainAdmin = false;
+      state.activeAdminId = "";
+      applyTranslations();
+      renderAll();
+      showToast(t("logoutSuccess"));
+    } else {
+      document.getElementById("adminUserInput").value = "";
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminModal").classList.add("open");
+    }
+  }
+
+  function closeAdminModal() {
+    document.getElementById("adminModal").classList.remove("open");
+  }
+
+  function handleAdminLogin(e) {
+    e.preventDefault();
+    const u = document.getElementById("adminUserInput").value.trim();
+    const p = document.getElementById("adminPassInput").value;
+
+    if (u === MAIN_ADMIN.id && p === MAIN_ADMIN.pass) {
+      state.isAdmin = true;
+      state.isMainAdmin = true;
+      state.activeAdminId = MAIN_ADMIN.id;
+      closeAdminModal();
+      applyTranslations();
+      renderAll();
+      showToast(`Signed in as Main Admin (${MAIN_ADMIN.id})`);
+      return;
+    }
+
+    const matchedSub = state.subAdmins.find(acc => acc.id === u && acc.pass === p);
+    if (matchedSub) {
+      if (matchedSub.enabled === false) {
+        showToast("Access revoked by Main Admin (admin7008).");
+        return;
+      }
+      state.isAdmin = true;
+      state.isMainAdmin = false;
+      state.activeAdminId = matchedSub.id;
+      closeAdminModal();
+      applyTranslations();
+      renderAll();
+      showToast(`${t("loginSuccess")} (${matchedSub.id})`);
+    } else {
+      showToast(t("invalidLogin"));
+    }
+  }
+
+  function toggleSubAdminAccess(subId) {
+    if (!state.isMainAdmin) return;
+    state.subAdmins = state.subAdmins.map(acc =>
+      acc.id === subId ? { ...acc, enabled: acc.enabled === false ? true : false } : acc
+    );
+    saveSubAdmins();
+    renderSubAdminAccessManager();
+    showToast(`Updated access for ${subId}`);
+  }
+
+  function deleteSubAdminAccount(subId) {
+    if (!state.isMainAdmin) return;
+    state.subAdmins = state.subAdmins.filter(acc => acc.id !== subId);
+    saveSubAdmins();
+    renderSubAdminAccessManager();
+    showToast(`Deleted admin access: ${subId}`);
+  }
+
+  function revokeAllSubAdmins() {
+    if (!state.isMainAdmin) return;
+    state.subAdmins = state.subAdmins.map(acc => ({ ...acc, enabled: false }));
+    saveSubAdmins();
+    renderSubAdminAccessManager();
+    showToast("Revoked access of all sub-admins.");
+  }
+
+  function deleteAllSubAdmins() {
+    if (!state.isMainAdmin) return;
+    state.subAdmins = [];
+    saveSubAdmins();
+    renderSubAdminAccessManager();
+    showToast("Deleted all sub-admin accounts. Only admin7008 has access.");
+  }
+
+  function addSubAdminAccount() {
+    if (!state.isMainAdmin) return;
+    const idVal = (document.getElementById("newSubAdminId").value || "").trim();
+    const passVal = (document.getElementById("newSubAdminPass").value || "").trim();
+    if (!idVal || !passVal) {
+      showToast("Enter both Admin ID and Password.");
+      return;
+    }
+    if (idVal === MAIN_ADMIN.id || state.subAdmins.some(acc => acc.id === idVal)) {
+      showToast("This Admin ID already exists.");
+      return;
+    }
+    state.subAdmins.push({ id: idVal, pass: passVal, enabled: true });
+    saveSubAdmins();
+    document.getElementById("newSubAdminId").value = "";
+    document.getElementById("newSubAdminPass").value = "";
+    renderSubAdminAccessManager();
+    showToast(`Created admin ${idVal}`);
+  }
+
+  function updateSubAdminCredentials(index) {
+    if (!state.isMainAdmin) return;
+    const acc = state.subAdmins[index];
+    if (!acc) return;
+    const newId = (document.getElementById(`subIdEdit_${index}`).value || "").trim();
+    const newPass = (document.getElementById(`subPassEdit_${index}`).value || "").trim();
+    if (!newId || !newPass) {
+      showToast("Admin ID and Password cannot be empty.");
+      return;
+    }
+    if (newId === MAIN_ADMIN.id || state.subAdmins.some((item, idx) => idx !== index && item.id === newId)) {
+      showToast("This Admin ID is already in use.");
+      return;
+    }
+    state.subAdmins[index] = { ...acc, id: newId, pass: newPass };
+    saveSubAdmins();
+    renderSubAdminAccessManager();
+    showToast(`Updated admin credentials for ${newId}`);
+  }
+
+  function renderSubAdminAccessManager() {
+    const panel = document.getElementById("mainAdminAccessPanel");
+    if (!panel) return;
+    panel.style.display = state.isMainAdmin ? "block" : "none";
+    if (!state.isMainAdmin) return;
+
+    const listEl = document.getElementById("subAdminsListGrid");
+    if (!state.subAdmins.length) {
+      listEl.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No other admins created yet. Only Main Admin (admin7008) has access. Use the form above to create any Admin ID & Password.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = state.subAdmins
+      .map((acc, index) => {
+        const active = acc.enabled !== false;
+        return `
+          <div class="all-player-tile" style="background:#ffffff; flex-direction:column; align-items:stretch; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong>Admin #${index + 1}</strong>
+              <span class="status-badge ${active ? "status-paid" : "status-unpaid"}">
+                ${active ? "ACTIVE" : "REVOKED"}
+              </span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input type="text" id="subIdEdit_${index}" value="${escapeHtml(acc.id)}" placeholder="Admin ID" style="flex:1; min-width:110px; padding:6px 8px; font-size:0.82rem;" />
+              <input type="text" id="subPassEdit_${index}" value="${escapeHtml(acc.pass)}" placeholder="Password" style="flex:1; min-width:110px; padding:6px 8px; font-size:0.82rem;" />
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" onclick="updateSubAdminCredentials(${index})">
+                Save ID/Pass
+              </button>
+              <button type="button" class="btn btn-sm ${active ? "btn-secondary" : "btn-primary"}" onclick="toggleSubAdminAccess('${escapeHtml(acc.id)}')">
+                ${active ? "Revoke" : "Enable"}
+              </button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteSubAdminAccount('${escapeHtml(acc.id)}')">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function handlePlayerRegister(e) {
+    e.preventDefault();
+    const name = document.getElementById("playerName").value.trim();
+    const phone = document.getElementById("playerPhone").value.trim();
+    const role = document.getElementById("playerRole").value;
+    const wkOnly = document.getElementById("playerWK").value;
+    const batHand = document.getElementById("playerBatHand").value;
+    const bowlHand = document.getElementById("playerBowlHand").value;
+
+    if (!name || !/^[0-9]{10}$/.test(phone)) return;
+
+    const newPlayer = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name,
+      phone,
+      role,
+      wkOnly,
+      batHand,
+      bowlHand,
+      teamId: "",
+      status: "UNPAID",
+      fee: 200
+    };
+
+    state.players.unshift(newPlayer);
+    savePlayers();
+    e.target.reset();
+    renderAll();
+    showToast(t("regSuccess"));
+    switchTab("players");
+  }
+
+  function togglePaymentStatus(playerId) {
+    if (!state.isAdmin) return;
+    state.players = state.players.map(p =>
+      p.id === playerId ? { ...p, status: p.status === "PAID" ? "UNPAID" : "PAID" } : p
+    );
+    savePlayers();
+    renderStats();
+    renderAdminLookup();
+    renderSubAdminAccessManager();
+    renderTeams();
+  }
+
+  function allotAuctionTeam(playerId, teamId) {
+    if (!state.isAdmin) return;
+    state.players = state.players.map(p => (p.id === playerId ? { ...p, teamId } : p));
+    savePlayers();
+    renderAdminLookup();
+    renderSubAdminAccessManager();
+    renderTeams();
+  }
+
+  function deletePlayer(playerId) {
+    if (!state.isAdmin) return;
+    state.players = state.players.filter(p => p.id !== playerId);
+    savePlayers();
+    renderStats();
+    renderAdminLookup();
+    renderSubAdminAccessManager();
+    renderTeams();
+  }
+
+  function removeAllMembers() {
+    if (!state.isAdmin) return;
+    state.players = [];
+    savePlayers();
+    renderAll();
+    showToast(t("allMembersRemoved"));
+  }
+
+  function renderAdminLookup() {
+    renderMembersSection();
+  }
+
+  function addNewTeam() {
+    if (!state.isAdmin) return;
+    if (state.teams.length >= 20) return;
+    const input = document.getElementById("newTeamNameInput");
+    const customName = input.value.trim() || `Team ${state.teams.length + 1}`;
+    state.teams.push({
+      id: "t_" + Date.now().toString(36) + "_" + (state.teams.length + 1),
+      name: customName
+    });
+    input.value = "";
+    saveTeams();
+    ensureValidMatchTeams();
+    renderAll();
+    showToast(t("teamAdded"));
+  }
+
+  function changeTeamCount(rawCount) {
+    if (!state.isAdmin) return;
+    let count = parseInt(rawCount, 10);
+    if (isNaN(count)) return;
+    count = Math.max(2, Math.min(20, count));
+
+    if (count > state.teams.length) {
+      for (let i = state.teams.length + 1; i <= count; i++) {
+        state.teams.push({
+          id: "t_" + Date.now().toString(36) + "_" + i,
+          name: `Team ${i}`
+        });
+      }
+    } else if (count < state.teams.length) {
+      state.teams = state.teams.slice(0, count);
+    }
+
+    saveTeams();
+    ensureValidMatchTeams();
+    renderAll();
+  }
+
+  function renameTeam(teamId, newName) {
+    if (!state.isAdmin) return;
+    state.teams = state.teams.map(tm =>
+      tm.id === teamId ? { ...tm, name: newName.trim() || tm.name } : tm
+    );
+    saveTeams();
+    renderSubAdminAccessManager();
+    renderTeams();
+    renderSchedule();
+    renderScorecard();
+  }
+
+  function handleAddMatch(e) {
+    e.preventDefault();
+    if (!state.isAdmin) return;
+    const team1Id = document.getElementById("schedTeam1").value;
+    const team2Id = document.getElementById("schedTeam2").value;
+    const date = document.getElementById("schedDate").value;
+    const time = document.getElementById("schedTime").value;
+    const overs = Math.max(1, Math.min(20, Number(document.getElementById("schedOvers").value) || 10));
+
+    if (!team1Id || !team2Id || !date || !time) return;
+
+    state.schedule.push({
+      id: "m_" + Date.now().toString(36),
+      team1Id,
+      team2Id,
+      date,
+      time,
+      overs
+    });
+    saveSchedule();
+    renderSchedule();
+    showToast(t("matchAdded"));
+  }
+
+  function removeScheduledMatch(matchId) {
+    if (!state.isAdmin) return;
+    state.schedule = state.schedule.filter(m => m.id !== matchId);
+    saveSchedule();
+    renderSchedule();
+  }
+
+  function loadScheduledMatchToScorecard(matchId) {
+    const item = state.schedule.find(m => m.id === matchId);
+    if (!item) return;
+    pushHistory();
+    state.match = {
+      ...defaultMatchState(),
+      battingTeamId: item.team1Id,
+      bowlingTeamId: item.team2Id,
+      maxOvers: Math.max(1, Math.min(20, Number(item.overs) || 10))
+    };
+    saveMatch();
+    renderScorecard();
+    switchTab("scorecard");
+  }
+
+  function renderSchedule() {
+    const formCard = document.getElementById("adminScheduleFormCard");
+    formCard.style.display = state.isAdmin ? "block" : "none";
+
+    const opts = state.teams
+      .map(tm => `<option value="${tm.id}">${escapeHtml(tm.name)}</option>`)
+      .join("");
+    const t1Select = document.getElementById("schedTeam1");
+    const t2Select = document.getElementById("schedTeam2");
+    const prev1 = t1Select.value;
+    const prev2 = t2Select.value;
+    t1Select.innerHTML = opts;
+    t2Select.innerHTML = opts;
+    if (prev1) t1Select.value = prev1;
+    if (prev2) t2Select.value = prev2;
+    else if (state.teams[1]) t2Select.value = state.teams[1].id;
+
+    const container = document.getElementById("scheduleListContainer");
+    if (!state.schedule.length) {
+      container.innerHTML = `<div class="empty-state">${t("noMatches")}</div>`;
+      return;
+    }
+
+    container.innerHTML = state.schedule
+      .map(item => {
+        const n1 = getTeamName(item.team1Id);
+        const n2 = getTeamName(item.team2Id);
+        const adminBtns = state.isAdmin
+          ? `
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="loadScheduledMatchToScorecard('${item.id}')">${t("loadToScorecard")}</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeScheduledMatch('${item.id}')">${t("removeMatch")}</button>
+            </div>
+          `
+          : "";
+
+        return `
+          <div class="match-card">
+            <div>
+              <div class="match-teams">${escapeHtml(n1)} vs ${escapeHtml(n2)}</div>
+              <div class="match-datetime">${escapeHtml(item.date)} • ${escapeHtml(item.time)} • ${item.overs} Overs</div>
+            </div>
+            ${adminBtns}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderStats() {
+    const total = state.players.length;
+    const paidCount = state.players.filter(p => p.status === "PAID").length;
+    const collected = paidCount * 200;
+
+    document.getElementById("statTotalMembers").textContent = total;
+    document.getElementById("statPaidMembers").textContent = paidCount;
+    document.getElementById("statTotalTeams").textContent = state.teams.length;
+    document.getElementById("statCollected").textContent = "₹" + collected.toLocaleString("en-IN");
+  }
+
+  function renderMembersSection() {
+    document.getElementById("adminPlayerNotice").style.display = state.isAdmin ? "block" : "none";
+    document.getElementById("removeAllMembersBtn").style.display =
+      state.isAdmin && state.players.length > 0 ? "inline-flex" : "none";
+
+    const listEl = document.getElementById("membersListContainer");
+    const q = (document.getElementById("memberSearchInput").value || "").trim().toLowerCase();
+    const feeFilter = document.getElementById("memberFeeFilter").value || "ALL";
+
+    const filtered = state.players.filter(p => {
+      const teamName = getTeamName(p.teamId).toLowerCase();
+      const matchesText =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.role.toLowerCase().includes(q) ||
+        teamName.includes(q) ||
+        (state.isAdmin && p.phone.toLowerCase().includes(q));
+      const matchesFee = feeFilter === "ALL" || p.status === feeFilter;
+      return matchesText && matchesFee;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${
+        state.players.length ? "No members match the current filter." : "No members registered yet."
+      }</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map(p => {
+        const badgeClass = p.status === "PAID" ? "status-paid" : "status-unpaid";
+        const badgeText = p.status === "PAID" ? t("paid") : t("unpaid");
+        const toggleLabel = p.status === "PAID" ? t("markUnpaid") : t("markPaid");
+        const teamLabel = getTeamName(p.teamId);
+        const phoneDisplay = state.isAdmin && p.phone ? ` • Phone: ${escapeHtml(p.phone)}` : "";
+
+        const adminActions = state.isAdmin
+          ? `
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border-subtle);">
+              <button type="button" class="btn btn-sm ${p.status === "PAID" ? "btn-secondary" : "btn-primary"}" onclick="togglePaymentStatus('${p.id}')">${toggleLabel}</button>
+              <select class="btn-sm" style="width:auto; padding:5px 8px;" onchange="allotAuctionTeam('${p.id}', this.value)">
+                <option value="" ${!p.teamId ? "selected" : ""}>${t("allotPlaceholder")}</option>
+                ${state.teams
+                  .map(tm => `<option value="${tm.id}" ${p.teamId === tm.id ? "selected" : ""}>${escapeHtml(tm.name)}</option>`)
+                  .join("")}
+              </select>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deletePlayer('${p.id}')">${t("removePlayer")}</button>
+            </div>
+          `
+          : "";
+
+        return `
+          <div class="member-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div class="member-name">${escapeHtml(p.name)}</div>
+                <span class="status-badge ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="member-meta">
+                <strong>${escapeHtml(p.role)}</strong>${p.wkOnly === "Yes" ? " • " + t("wkYes") : ""} •
+                ${t("batPrefix")}: ${escapeHtml(p.batHand || "Right")}, ${t("bowlPrefix")}: ${escapeHtml(p.bowlHand || "Right")}
+              </div>
+              <div class="member-meta">
+                Team: <strong>${escapeHtml(teamLabel)}</strong> • Fee: ₹${p.fee || 200}${phoneDisplay}
+              </div>
+            </div>
+            ${adminActions}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function addExistingPlayerToTeamWithTag(teamId) {
+    if (!state.isAdmin) return;
+    const playerSelect = document.getElementById("poolMemberSelect_" + teamId);
+    const tagSelect = document.getElementById("poolMemberTag_" + teamId);
+    const playerId = playerSelect ? playerSelect.value : "";
+    const validTags = ["Owner", "Icon", "Trump", "Player", "Supporting Staff"];
+    const rawTag = tagSelect ? tagSelect.value : "Player";
+    const squadTag = validTags.includes(rawTag) ? rawTag : "Player";
+
+    if (!playerId) {
+      showToast(state.lang === "or" ? "ଦୟାକରି ଜଣେ ସଦସ୍ୟ ବାଛନ୍ତୁ।" : "Please select a member first.");
+      return;
+    }
+
+    state.players = state.players.map(p =>
+      p.id === playerId ? { ...p, teamId, squadTag, inPlayingList: true } : p
+    );
+    savePlayers();
+    renderAll();
+    showToast(
+      state.lang === "or"
+        ? `ସଦସ୍ୟଙ୍କୁ ${squadTag} ଭାବେ ଦଳରେ ଯୋଡ଼ାଗଲା।`
+        : `Member added to team as ${squadTag}.`
+    );
+  }
+
+  function addExistingPlayerToTeam(teamId, playerId) {
+    if (!state.isAdmin || !playerId) return;
+    state.players = state.players.map(p => (p.id === playerId ? { ...p, teamId, inPlayingList: true } : p));
+    savePlayers();
+    renderAll();
+    showToast(state.lang === "or" ? "ଖେଳାଳି ଦଳରେ ଯୋଡ଼ାଗଲା।" : "Member added to team.");
+  }
+
+  function quickAddMemberToTeam(teamId) {
+    if (!state.isAdmin) return;
+    const nameInput = document.getElementById("quickMemberName_" + teamId);
+    const roleSelect = document.getElementById("quickMemberRole_" + teamId);
+    const tagSelect = document.getElementById("quickMemberTag_" + teamId);
+    const name = nameInput ? nameInput.value.trim() : "";
+    const role = roleSelect ? roleSelect.value : "All-Rounder";
+    const validTags = ["Owner", "Icon", "Trump", "Player", "Supporting Staff"];
+    const rawTag = tagSelect ? tagSelect.value : "Player";
+    const squadTag = validTags.includes(rawTag) ? rawTag : "Player";
+    if (!name) {
+      showToast(state.lang === "or" ? "ଦୟାକରି ସଦସ୍ୟଙ୍କ ନାମ ଲେଖନ୍ତୁ।" : "Please enter a member name.");
+      return;
+    }
+
+    const newPlayer = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name,
+      phone: "9000000000",
+      role,
+      wkOnly: "No",
+      batHand: "Right",
+      bowlHand: "Right",
+      teamId,
+      squadTag,
+      inPlayingList: true,
+      status: "UNPAID",
+      fee: 200
+    };
+
+    state.players.unshift(newPlayer);
+    savePlayers();
+    renderAll();
+    showToast(
+      state.lang === "or"
+        ? `ନୂଆ ସଦସ୍ୟ (${squadTag}) ଦଳରେ ଯୋଡ଼ାଗଲା।`
+        : `New member added to team as ${squadTag}.`
+    );
+  }
+
+  const DESIGNATION_ORDER = {
+    "Owner": 1,
+    "Icon": 2,
+    "Trump": 3,
+    "Player": 4,
+    "Supporting Staff": 5
+  };
+
+  function getPlayerDesignation(player) {
+    const tVal = player.squadTag;
+    if (tVal === "Owner" || tVal === "Icon" || tVal === "Trump" || tVal === "Player" || tVal === "Supporting Staff") {
+      return tVal;
+    }
+    return "Player";
+  }
+
+  function compareByDesignationOrder(a, b) {
+    const rankA = DESIGNATION_ORDER[getPlayerDesignation(a)] || 4;
+    const rankB = DESIGNATION_ORDER[getPlayerDesignation(b)] || 4;
+    if (rankA !== rankB) return rankA - rankB;
+    return String(a.name || "").localeCompare(String(b.name || ""));
+  }
+
+  function renderDesignationBadge(tag) {
+    if (tag === "Owner") {
+      return `<span class="role-tag-owner">Owner</span>`;
+    }
+    if (tag === "Icon") {
+      return `<span class="role-tag-icon">Icon</span>`;
+    }
+    if (tag === "Trump") {
+      return `<span class="role-tag-trump">Trump</span>`;
+    }
+    if (tag === "Supporting Staff") {
+      return `<span class="role-tag-staff">Supporting Staff</span>`;
+    }
+    return `<span class="role-tag-player">Player</span>`;
+  }
+
+  function renderDesignationSelectOptions(currentTag) {
+    const roles = ["Owner", "Icon", "Trump", "Player", "Supporting Staff"];
+    return roles
+      .map(r => `<option value="${r}" ${currentTag === r ? "selected" : ""}>${r}</option>`)
+      .join("");
+  }
+
+  function setPlayerSquadTag(playerId, tag) {
+    if (!state.isAdmin) return;
+    const validTags = ["Owner", "Icon", "Trump", "Player", "Supporting Staff"];
+    const normalized = validTags.includes(tag) ? tag : "Player";
+    state.players = state.players.map(p =>
+      p.id === playerId ? { ...p, squadTag: normalized } : p
+    );
+    savePlayers();
+    renderSubAdminAccessManager();
+    renderTeams();
+    renderMembersSection();
+    showToast(
+      state.lang === "or"
+        ? `ସଦସ୍ୟଙ୍କୁ ${normalized} ଭାବେ ସ୍ଥିର କରାଗଲା।`
+        : `Member set as ${normalized}.`
+    );
+  }
+
+  function togglePlayingList(playerId) {
+    if (!state.isAdmin) return;
+    state.players = state.players.map(p =>
+      p.id === playerId ? { ...p, inPlayingList: p.inPlayingList === false ? true : !p.inPlayingList } : p
+    );
+    savePlayers();
+    renderSubAdminAccessManager();
+    renderTeams();
+  }
+
+  function unassignFromTeam(playerId) {
+    if (!state.isAdmin) return;
+    state.players = state.players.map(p =>
+      p.id === playerId ? { ...p, teamId: "", inPlayingList: false } : p
+    );
+    savePlayers();
+    renderAll();
+  }
+
+  function updateLeagueName() {
+    if (!state.isAdmin) return;
+    const val = (document.getElementById("leagueNameInput").value || "").trim();
+    state.leagueName = val;
+    if (val) {
+      localStorage.setItem(STORAGE_KEYS.leagueName, val);
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.leagueName);
+    }
+    applyTranslations();
+    showToast(
+      state.lang === "or"
+        ? "ଟୁର୍ଣ୍ଣାମେଣ୍ଟ ନାମ ବଦଳାଗଲା।"
+        : "Tournament name updated."
+    );
+  }
+
+  function renderTeams() {
+    const configPanel = document.getElementById("adminTeamConfigCard");
+    configPanel.style.display = state.isAdmin ? "block" : "none";
+
+    if (state.isAdmin) {
+      const leagueInput = document.getElementById("leagueNameInput");
+      if (leagueInput && document.activeElement !== leagueInput) {
+        leagueInput.value = state.leagueName || t("heroTitle");
+      }
+      document.getElementById("teamCountInput").value = String(state.teams.length);
+      document.getElementById("teamNameInputsGrid").innerHTML = state.teams
+        .map(
+          (tm, idx) => `
+            <div class="form-group">
+              <label for="teamInput_${tm.id}">Team ${idx + 1}</label>
+              <input type="text" id="teamInput_${tm.id}" value="${escapeHtml(tm.name)}" onchange="renameTeam('${tm.id}', this.value)" />
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    const teamFilterEl = document.getElementById("teamRosterFilterSelect");
+    const prevTeamFilter = teamFilterEl.value || "ALL";
+    teamFilterEl.innerHTML =
+      `<option value="ALL">${state.lang === "or" ? "ସମସ୍ତ ଦଳ" : "All Teams"}</option>` +
+      state.teams
+        .map(tm => `<option value="${tm.id}">${escapeHtml(tm.name)}</option>`)
+        .join("");
+    teamFilterEl.value =
+      prevTeamFilter === "ALL" || state.teams.some(tm => tm.id === prevTeamFilter)
+        ? prevTeamFilter
+        : "ALL";
+
+    const selectedTeamFilter = teamFilterEl.value;
+    const selectedTagFilter = document.getElementById("tagFilterSelect").value || "ALL";
+
+    const visibleTeams =
+      selectedTeamFilter === "ALL"
+        ? state.teams
+        : state.teams.filter(tm => tm.id === selectedTeamFilter);
+
+    const availablePool = state.players.filter(p => !p.teamId);
+    const container = document.getElementById("teamsContainer");
+    container.innerHTML = visibleTeams
+      .map(tm => {
+        const allTeamMembers = state.players
+          .filter(p => p.teamId === tm.id)
+          .sort(compareByDesignationOrder);
+        const members =
+          selectedTagFilter === "ALL"
+            ? allTeamMembers
+            : allTeamMembers.filter(m => getPlayerDesignation(m) === selectedTagFilter);
+        const playingCount = allTeamMembers.filter(m => m.inPlayingList !== false).length;
+
+        const listHtml = members.length
+          ? `<ul class="team-roster">${members
+              .map(m => {
+                const isPlaying = m.inPlayingList !== false;
+                const tag = getPlayerDesignation(m);
+                const playBadge = isPlaying
+                  ? `<span class="playing-tag">${state.lang === "or" ? "Play List" : "Play List"}</span>`
+                  : `<span style="font-size:0.72rem; color:var(--ink-muted); margin-left:6px;">(${state.lang === "or" ? "Bench" : "Bench"})</span>`;
+                const tagBadge = renderDesignationBadge(tag);
+
+                const adminRowBtns = state.isAdmin
+                  ? `
+                    <span class="roster-actions">
+                      <select aria-label="Player designation" style="width:auto; padding:4px 7px; font-size:0.78rem;" onchange="setPlayerSquadTag('${m.id}', this.value)">
+                        ${renderDesignationSelectOptions(tag)}
+                      </select>
+                      <button type="button" class="btn btn-sm ${isPlaying ? "btn-primary" : "btn-secondary"}" onclick="togglePlayingList('${m.id}')">${
+                        isPlaying
+                          ? (state.lang === "or" ? "In Play List" : "In Play List")
+                          : (state.lang === "or" ? "Add Play List" : "+ Play List")
+                      }</button>
+                      <button type="button" class="btn btn-sm btn-danger" onclick="unassignFromTeam('${m.id}')">×</button>
+                    </span>
+                  `
+                  : `<span class="status-badge ${m.status === "PAID" ? "status-paid" : "status-unpaid"}">${m.status === "PAID" ? t("paid") : t("unpaid")}</span>`;
+
+                return `
+                  <li>
+                    <span>
+                      <strong>${escapeHtml(m.name)}</strong>${tagBadge}${playBadge}
+                      <small style="color:var(--ink-muted)">(${escapeHtml(m.role)}${m.wkOnly === "Yes" ? " • " + t("wkYes") : ""} • ${t("batPrefix")}: ${escapeHtml(m.batHand || "Right")}, ${t("bowlPrefix")}: ${escapeHtml(m.bowlHand || "Right")})</small>
+                    </span>
+                    ${adminRowBtns}
+                  </li>
+                `;
+              })
+              .join("")}</ul>`
+          : `<div class="empty-state">${
+              allTeamMembers.length
+                ? (state.lang === "or" ? "ଏହି ଫିଲ୍ଟର୍‌ରେ କେହି ଖେଳାଳି ନାହାନ୍ତି।" : "No players match the selected Icon/Trump/Player filter.")
+                : t("emptyTeam")
+            }</div>`;
+
+        const poolOptions = availablePool
+          .map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${escapeHtml(p.role)})</option>`)
+          .join("");
+
+        const adminAddControls = state.isAdmin
+          ? `
+            <div class="team-add-row">
+              <select id="poolMemberSelect_${tm.id}" aria-label="Select registered member">
+                <option value="">${state.lang === "or" ? "-- ରେଜିଷ୍ଟ୍ରେଡ୍ ସଦସ୍ୟ ବାଛନ୍ତୁ --" : "-- Select Registered Member --"}</option>
+                ${poolOptions}
+              </select>
+              <select id="poolMemberTag_${tm.id}" aria-label="Select designation" style="max-width:145px;">
+                ${renderDesignationSelectOptions("Player")}
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="addExistingPlayerToTeamWithTag('${tm.id}')">${
+                state.lang === "or" ? "+ ଦଳରେ ଯୋଡ଼ନ୍ତୁ" : "+ Add to Team"
+              }</button>
+            </div>
+            <div class="team-add-row" style="margin-top:6px; padding-top:6px; border-top:none;">
+              <input type="text" id="quickMemberName_${tm.id}" placeholder="${state.lang === "or" ? "ନୂଆ ସଦସ୍ୟ ନାମ..." : "New member name..."}" />
+              <select id="quickMemberRole_${tm.id}" style="max-width:118px;">
+                <option value="All-Rounder">All-Rounder</option>
+                <option value="Batsman">Batsman</option>
+                <option value="Bowler">Bowler</option>
+              </select>
+              <select id="quickMemberTag_${tm.id}" aria-label="New member designation" style="max-width:145px;">
+                ${renderDesignationSelectOptions("Player")}
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" onclick="quickAddMemberToTeam('${tm.id}')">${
+                state.lang === "or" ? "+ Add Member" : "+ Add Member"
+              }</button>
+            </div>
+          `
+          : "";
+
+        return `
+          <div class="team-box">
+            <div class="team-header">
+              <span class="team-title">${escapeHtml(tm.name)}</span>
+              <span class="team-count">${playingCount}/${allTeamMembers.length} ${state.lang === "or" ? "Play" : "Play"}</span>
+            </div>
+            ${listHtml}
+            ${adminAddControls}
+          </div>
+        `;
+      })
+      .join("");
+
+    const allAssignedPlayers = state.players
+      .filter(p => Boolean(p.teamId))
+      .filter(p => selectedTeamFilter === "ALL" || p.teamId === selectedTeamFilter)
+      .filter(p => selectedTagFilter === "ALL" || getPlayerDesignation(p) === selectedTagFilter)
+      .sort(compareByDesignationOrder);
+
+    const publicSlotEl = document.getElementById("publicReadOnlyPlayersSlot");
+    if (!allAssignedPlayers.length) {
+      publicSlotEl.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${
+        state.lang === "or" ? "କୌଣସି ଦଳ ଖେଳାଳି ତାଲିକା ମିଳିଲା ନାହିଁ।" : "No team players in this public slot yet."
+      }</div>`;
+    } else {
+      publicSlotEl.innerHTML = allAssignedPlayers
+        .map(p => {
+          const tag = getPlayerDesignation(p);
+          const isPlaying = p.inPlayingList !== false;
+          const playLabel = isPlaying
+            ? (state.lang === "or" ? "Play List" : "Play List")
+            : (state.lang === "or" ? "Bench" : "Bench");
+          return `
+            <div class="all-player-tile" data-readonly-slot="true">
+              <div>
+                <strong>${escapeHtml(p.name)}</strong>${renderDesignationBadge(tag)}
+                <span class="playing-tag">${escapeHtml(playLabel)}</span>
+                <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:2px;">
+                  ${escapeHtml(getTeamName(p.teamId))} • ${escapeHtml(p.role)}${p.wkOnly === "Yes" ? " • " + t("wkYes") : ""} • ${t("batPrefix")}: ${escapeHtml(p.batHand || "Right")}, ${t("bowlPrefix")}: ${escapeHtml(p.bowlHand || "Right")}
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    const dirEl = document.getElementById("allTeamPlayersDirectory");
+    if (!allAssignedPlayers.length) {
+      dirEl.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${
+        state.lang === "or" ? "କୌଣସି ଦଳ ଖେଳାଳି ତାଲିକା ମିଳିଲା ନାହିଁ।" : "No team players in this view yet."
+      }</div>`;
+    } else {
+      dirEl.innerHTML = allAssignedPlayers
+        .map(p => {
+          const tag = getPlayerDesignation(p);
+          return `
+            <div class="all-player-tile">
+              <div>
+                <strong>${escapeHtml(p.name)}</strong>${renderDesignationBadge(tag)}
+                <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:2px;">
+                  ${escapeHtml(getTeamName(p.teamId))} • ${escapeHtml(p.role)}
+                </div>
+              </div>
+              ${
+                state.isAdmin
+                  ? `<select aria-label="Set Owner, Icon, Trump, Player, or Supporting Staff" style="width:auto; padding:4px 6px; font-size:0.78rem;" onchange="setPlayerSquadTag('${p.id}', this.value)">
+                      ${renderDesignationSelectOptions(tag)}
+                    </select>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  function formatOvers(legalBalls) {
+    const overs = Math.floor(legalBalls / 6);
+    const balls = legalBalls % 6;
+    return `${overs}.${balls}`;
+  }
+
+  function getOverAndBallLabel(legalBalls) {
+    const overNum = Math.floor(legalBalls / 6) + 1;
+    const ballInOver = (legalBalls % 6) + 1;
+    return `Over ${overNum}, Ball ${ballInOver}/6`;
+  }
+
+  function pushHistory() {
+    state.history.push(JSON.parse(JSON.stringify(state.match)));
+    if (state.history.length > 40) state.history.shift();
+  }
+
+  function updateMatchConfig() {
+    if (!state.isAdmin) return;
+    pushHistory();
+    state.match.battingTeamId = document.getElementById("cfgBattingTeam").value;
+    state.match.bowlingTeamId = document.getElementById("cfgBowlingTeam").value;
+    state.match.maxOvers = Math.max(1, Math.min(20, Number(document.getElementById("cfgMaxOvers").value) || 10));
+    state.match.striker = document.getElementById("cfgStriker").value.trim() || "Batsman 1";
+    state.match.nonStriker = document.getElementById("cfgNonStriker").value.trim() || "Batsman 2";
+    state.match.bowler = document.getElementById("cfgBowler").value.trim() || "Bowler 1";
+    saveMatch();
+    renderScorecard();
+  }
+
+  function applyManualScoreFix() {
+    if (!state.isAdmin) return;
+    pushHistory();
+    const rVal = parseInt(document.getElementById("manualRunsInput").value, 10);
+    const wVal = parseInt(document.getElementById("manualWicketsInput").value, 10);
+    const bVal = parseInt(document.getElementById("manualBallsInput").value, 10);
+
+    if (!isNaN(rVal) && rVal >= 0) state.match.runs = rVal;
+    if (!isNaN(wVal) && wVal >= 0) state.match.wickets = wVal;
+    if (!isNaN(bVal) && bVal >= 0) state.match.legalBalls = bVal;
+
+    saveMatch();
+    renderScorecard();
+    showToast(state.lang === "or" ? "ସ୍କୋର ଓ ବଲ୍ ସଂଶୋଧନ ହେଲା।" : "Score and ball count updated.");
+  }
+
+  function addBallEntry(label, type, eventText, isLegal) {
+    const completedOvers = Math.floor(state.match.legalBalls / 6);
+    const ballInOver = state.match.legalBalls % 6;
+    const nextBallInOver = isLegal ? ballInOver + 1 : ballInOver;
+    const posText = isLegal
+      ? `Over ${completedOvers}.${nextBallInOver}`
+      : `Over ${completedOvers}.${ballInOver} (${label} - No Ball Count)`;
+
+    state.match.balls.push({
+      label,
+      type,
+      posText,
+      bowler: state.match.bowler || "Bowler 1",
+      batsman: state.match.striker || "Batsman 1",
+      eventText
+    });
+  }
+
+  function recordDelivery(runs, isLegal, label, eventText) {
+    if (!state.isAdmin) return;
+    pushHistory();
+    addBallEntry(label, runs === 6 ? "b6" : runs === 4 ? "b4" : "", eventText, isLegal);
+    state.match.runs += runs;
+    if (isLegal) state.match.legalBalls += 1;
+    saveMatch();
+    renderScorecard();
+  }
+
+  function recordWicket() {
+    if (!state.isAdmin) return;
+    pushHistory();
+    addBallEntry("W", "bw", `Wicket! ${state.match.striker} dismissed by ${state.match.bowler}`, true);
+    state.match.wickets += 1;
+    state.match.legalBalls += 1;
+    saveMatch();
+    renderScorecard();
+  }
+
+  function recordExtra(code, eventText) {
+    if (!state.isAdmin) return;
+    pushHistory();
+    addBallEntry(code, "bex", eventText, false);
+    state.match.runs += 1;
+    saveMatch();
+    renderScorecard();
+  }
+
+  function undoLastAction() {
+    if (!state.isAdmin) return;
+    const prev = state.history.pop();
+    if (!prev) {
+      showToast(t("nothingUndo"));
+      return;
+    }
+    state.match = prev;
+    saveMatch();
+    renderScorecard();
+  }
+
+  function switchInnings() {
+    if (!state.isAdmin) return;
+    pushHistory();
+    const prevBat = state.match.battingTeamId;
+    const prevBowl = state.match.bowlingTeamId;
+    const target = state.match.runs + 1;
+
+    state.match.battingTeamId = prevBowl;
+    state.match.bowlingTeamId = prevBat;
+    state.match.innings = state.match.innings === 1 ? 2 : 1;
+    state.match.target = state.match.innings === 2 ? target : null;
+    state.match.runs = 0;
+    state.match.wickets = 0;
+    state.match.legalBalls = 0;
+    state.match.balls = [];
+    saveMatch();
+    renderScorecard();
+    showToast(t("inningsSwitched"));
+  }
+
+  function resetMatch() {
+    if (!state.isAdmin) return;
+    pushHistory();
+    const { maxOvers, battingTeamId, bowlingTeamId, striker, nonStriker, bowler } = state.match;
+    state.match = {
+      ...defaultMatchState(),
+      maxOvers,
+      battingTeamId,
+      bowlingTeamId,
+      striker,
+      nonStriker,
+      bowler
+    };
+    saveMatch();
+    renderScorecard();
+    showToast(t("matchReset"));
+  }
+
+  function renderScorecard() {
+    ensureValidMatchTeams();
+    const m = state.match;
+    const batName = getTeamName(m.battingTeamId);
+    const bowlName = getTeamName(m.bowlingTeamId);
+
+    document.getElementById("adminScorecardCard").style.display = state.isAdmin ? "block" : "none";
+
+    const optionsHtml = state.teams
+      .map(tm => `<option value="${tm.id}">${escapeHtml(tm.name)}</option>`)
+      .join("");
+    const batSelect = document.getElementById("cfgBattingTeam");
+    const bowlSelect = document.getElementById("cfgBowlingTeam");
+    batSelect.innerHTML = optionsHtml;
+    bowlSelect.innerHTML = optionsHtml;
+    batSelect.value = m.battingTeamId;
+    bowlSelect.value = m.bowlingTeamId;
+    document.getElementById("cfgMaxOvers").value = String(m.maxOvers);
+
+    if (state.isAdmin) {
+      document.getElementById("cfgStriker").value = m.striker || "Batsman 1";
+      document.getElementById("cfgNonStriker").value = m.nonStriker || "Batsman 2";
+      document.getElementById("cfgBowler").value = m.bowler || "Bowler 1";
+      document.getElementById("manualRunsInput").value = String(m.runs);
+      document.getElementById("manualWicketsInput").value = String(m.wickets);
+      document.getElementById("manualBallsInput").value = String(m.legalBalls);
+    }
+
+    document.getElementById("matchTitleDisplay").textContent = `${batName} vs ${bowlName}`;
+    document.getElementById("inningsSummaryText").textContent =
+      `${batName} batting vs ${bowlName} • Innings ${m.innings}`;
+
+    document.getElementById("dispStrikerName").textContent = m.striker || "Batsman 1";
+    document.getElementById("dispNonStrikerName").textContent = m.nonStriker || "Batsman 2";
+    const completedOvers = Math.floor(m.legalBalls / 6);
+    const currentBallNo = m.legalBalls % 6;
+    document.getElementById("dispBowlerOver").textContent =
+      `${m.bowler || "Bowler 1"} • Over ${completedOvers}.${currentBallNo} (${currentBallNo}/6 balls)`;
+
+    document.getElementById("scoreRunsWickets").textContent = `${m.runs}/${m.wickets}`;
+    document.getElementById("scoreOversText").textContent = `Overs: ${formatOvers(m.legalBalls)} / ${m.maxOvers}`;
+
+    const oversFloat = m.legalBalls / 6;
+    const crr = oversFloat > 0 ? (m.runs / oversFloat).toFixed(2) : "0.00";
+    document.getElementById("scoreCrrText").textContent = `CRR: ${crr}`;
+
+    const targetBar = document.getElementById("targetInfoBar");
+    if (m.innings === 2 && typeof m.target === "number") {
+      const need = Math.max(0, m.target - m.runs);
+      const totalBalls = m.maxOvers * 6;
+      const ballsLeft = Math.max(0, totalBalls - m.legalBalls);
+      targetBar.style.display = "block";
+      targetBar.textContent = `Target: ${m.target} • Need ${need} runs in ${ballsLeft} balls`;
+    } else {
+      targetBar.style.display = "none";
+    }
+
+    const recent = m.balls.slice(-12);
+    const ballsEl = document.getElementById("recentBallsContainer");
+    if (!recent.length) {
+      ballsEl.innerHTML = `<span style="font-size:0.84rem; color:rgba(255,255,255,0.72);">—</span>`;
+    } else {
+      ballsEl.innerHTML = recent
+        .map(b => `<span class="ball-chip ${b.type}">${escapeHtml(b.label)}</span>`)
+        .join("");
+    }
+
+    const logList = document.getElementById("ballByBallLogList");
+    if (!m.balls.length) {
+      logList.innerHTML = `<div class="empty-state">${t("noBallsYet")}</div>`;
+    } else {
+      logList.innerHTML = [...m.balls]
+        .reverse()
+        .map(b => `
+          <li class="ball-log-item">
+            <div>
+              <strong>${escapeHtml(b.posText || "")}</strong> •
+              <span>${escapeHtml(b.bowler || "")} to ${escapeHtml(b.batsman || "")}</span> —
+              <span>${escapeHtml(b.eventText || b.label)}</span>
+            </div>
+            <span class="ball-chip ${b.type}" style="width:28px; height:28px; font-size:0.76rem; color:#14221b; background:#eef4f0; border-color:#c4d3ca;">${escapeHtml(b.label)}</span>
+          </li>
+        `)
+        .join("");
+    }
+
+    renderIndivisiblePerformances();
+  }
+
+  function addIndivisiblePerformance() {
+    if (!state.isAdmin) return;
+    const roleEl = document.getElementById("indivRoleSelect");
+    const nameEl = document.getElementById("indivPlayerName");
+    const perfEl = document.getElementById("indivHeadline");
+    const noteEl = document.getElementById("indivNotes");
+
+    const role = roleEl && roleEl.value === "Bowler" ? "Bowler" : "Batter";
+    const playerName = (nameEl ? nameEl.value : "").trim();
+    const performance = (perfEl ? perfEl.value : "").trim();
+    const note = (noteEl ? noteEl.value : "").trim();
+
+    if (!playerName || !performance) {
+      showToast(
+        state.lang === "or"
+          ? "ଦୟାକରି ଖେଳାଳିଙ୍କ ନାମ ଏବଂ Indivisible Performance ଲେଖନ୍ତୁ।"
+          : "Enter both player name and indivisible performance."
+      );
+      return;
+    }
+
+    if (!Array.isArray(state.match.indivisiblePerformances)) {
+      state.match.indivisiblePerformances = [];
+    }
+
+    pushHistory();
+    state.match.indivisiblePerformances.unshift({
+      id: "ip_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+      role,
+      playerName,
+      performance,
+      note
+    });
+
+    if (nameEl) nameEl.value = "";
+    if (perfEl) perfEl.value = "";
+    if (noteEl) noteEl.value = "";
+
+    saveMatch();
+    renderIndivisiblePerformances();
+    showToast(
+      state.lang === "or"
+        ? `${role} ପାଇଁ Indivisible Performance ଯୋଡ଼ାଗଲା।`
+        : `Added indivisible performance for ${role}.`
+    );
+  }
+
+  function removeIndivisiblePerformance(id) {
+    if (!state.isAdmin) return;
+    if (!Array.isArray(state.match.indivisiblePerformances)) return;
+    pushHistory();
+    state.match.indivisiblePerformances = state.match.indivisiblePerformances.filter(item => item.id !== id);
+    saveMatch();
+    renderIndivisiblePerformances();
+  }
+
+  function renderIndivisiblePerformances() {
+    const adminBox = document.getElementById("adminIndivPerfBox");
+    if (adminBox) {
+      adminBox.style.display = state.isAdmin ? "block" : "none";
+    }
+
+    const listEl = document.getElementById("indivisiblePerfList");
+    if (!listEl) return;
+
+    const items = Array.isArray(state.match.indivisiblePerformances)
+      ? state.match.indivisiblePerformances
+      : [];
+
+    if (!items.length) {
+      listEl.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${
+        state.lang === "or"
+          ? "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି Indivisible Performance ଯୋଡ଼ା ହୋଇନାହିଁ।"
+          : "No indivisible performances added yet."
+      }</div>`;
+      return;
+    }
+
+    listEl.innerHTML = items
+      .map(item => {
+        const isBowler = item.role === "Bowler";
+        const badgeClass = isBowler ? "role-tag-trump" : "role-tag-icon";
+        const delBtn = state.isAdmin
+          ? `<button type="button" class="btn btn-sm btn-danger" onclick="removeIndivisiblePerformance('${escapeHtml(item.id)}')">×</button>`
+          : "";
+        const noteLine = item.note
+          ? `<div style="font-size:0.78rem; color:var(--ink-muted); margin-top:4px;">${escapeHtml(item.note)}</div>`
+          : "";
+
+        return `
+          <div class="all-player-tile" style="background:#fbf9f4; align-items:flex-start;">
+            <div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong>${escapeHtml(item.playerName)}</strong>
+                <span class="${badgeClass}">${escapeHtml(item.role)}</span>
+              </div>
+              <div style="font-size:0.88rem; font-weight:700; color:var(--emerald-deep); margin-top:4px;">
+                ${escapeHtml(item.performance)}
+              </div>
+              ${noteLine}
+            </div>
+            ${delBtn}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderAll() {
+    ensureValidMatchTeams();
+    renderStats();
+    renderMembersSection();
+    renderSubAdminAccessManager();
+    renderTeams();
+    renderSchedule();
+    renderScorecard();
+  }
+
+  populateOverSelects();
+  applyTranslations();
+  renderAll();
+</script>
+
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
